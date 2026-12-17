@@ -239,10 +239,14 @@
   const nguoi_ = (id) => DL.nguoi.get(id);
 
   // Link Google Drive → link ảnh hiển thị được
+  // Ảnh: link chia sẻ Google Drive, link ảnh bất kỳ, hoặc tên file trong thư mục anh/ của trang
   function linkAnh(u) {
+    u = (u || '').trim();
     if (!u) return '';
-    const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
-    return m ? `https://lh3.googleusercontent.com/d/${m[1]}=w400` : u;
+    const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);
+    if (m) return `https://lh3.googleusercontent.com/d/${m[1]}=w400`;
+    if (!/[\/:]/.test(u) && /\.(jpe?g|png|webp|gif)$/i.test(u)) return 'anh/' + encodeURIComponent(u);
+    return u;
   }
 
   /* ======================= Hiển thị dùng chung ======================= */
@@ -733,7 +737,6 @@
           ${dong('Nơi an táng', p.noiAnTang)}
           ${dong('Nghề nghiệp', p.ngheNghiep)}
           ${dong('Thuộc chi', p.chi)}
-          ${dong('Mã số', p.id)}
         </dl>
         ${p.ghiChu ? `<h3>Ghi chú</h3><div class="ghi-chu">${esc(p.ghiChu)}</div>` : ''}
         ${toTienHtml(p)}

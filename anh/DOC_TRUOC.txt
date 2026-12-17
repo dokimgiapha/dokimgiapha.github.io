@@ -1,0 +1,3 @@
+Thư mục chứa ảnh chân dung cho trang gia phả.
+Tải ảnh vào đây (đặt tên không dấu, ví dụ do-kim-ba-quy.jpg), rồi ghi đúng tên file vào cột Ảnh của bảng tính.
+Xem mục "Thêm ảnh" trong HUONG_DAN.md.

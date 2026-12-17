@@ -26,11 +26,30 @@ Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 313 người, 
 | Năm sinh, Năm mất | | Ghi tự do: `1920`, `khoảng 1900`, `12/05/1950` |
 | Ngày giỗ (âm lịch) | | Dạng `ngày/tháng`, ví dụ `12/3` — dùng cho tab *Ngày giỗ* |
 | Nơi sinh, Nơi an táng, Nghề nghiệp / Chức vụ, Ghi chú | | |
-| Ảnh | | Link ảnh. Ảnh trên Google Drive phải chia sẻ *Bất kỳ ai có đường liên kết*. |
+| Ảnh | | Link ảnh trên Google Drive, hoặc tên file ảnh trong thư mục `anh/` của trang. Xem mục *Thêm ảnh* bên dưới. |
 
 Thứ tự cột tuỳ ý; tên cột không phân biệt hoa thường/dấu.
 
 **Cách trang hiểu quan hệ:** người có cha/mẹ trong bảng là người trong họ và được vẽ thành nhánh. Người không có cha mẹ nhưng có vợ/chồng là người trong họ thì được coi là dâu/rể và hiện cạnh người đó. Cặp thuỷ tổ (cả hai không có cha mẹ) thì người chồng làm gốc. Nếu gốc là **cụ tổ mẫu** (không rõ cụ ông) thì chỉ nhập cụ bà, các con ghi ID cụ bà vào cột ID Mẹ. **Con trai là cành** (nối dõi, có nhánh tiếp), **con gái là lá** (điểm cuối của nhánh, ghi tên chồng bằng chữ); con của con gái vẫn lưu trong bảng tính và xem được ở bảng chi tiết của người mẹ, nhưng không vẽ thành nhánh. Vợ đứng cạnh chồng, không vẽ thành lá. Bà tổ ở gốc vẫn là cành.
+
+### Thêm ảnh
+
+Có ảnh thì trang hiện ảnh thay cho hình người (vẫn có dấu nam/nữ nhỏ ở góc), trên cây, danh sách và bảng chi tiết. Nên dùng ảnh **vuông, chụp rõ mặt**, khoảng 400×400 điểm ảnh, dưới 300 KB (ảnh quá lớn làm trang tải chậm trên điện thoại). Có hai cách:
+
+**Cách A — ảnh trên Google Drive (dễ nhất, sửa được từ điện thoại):**
+
+1. Trên Google Drive tạo một thư mục, ví dụ `Ảnh gia phả`, rồi tải ảnh lên.
+2. Bấm chuột phải vào **thư mục** → **Chia sẻ** → *Quyền truy cập chung* → **Bất kỳ ai có đường liên kết** → **Người xem**. Mọi ảnh trong thư mục được chia sẻ theo.
+3. Bấm chuột phải vào từng **ảnh** → **Chia sẻ → Sao chép đường liên kết** (dạng `https://drive.google.com/file/d/1AbC.../view?usp=sharing`).
+4. Dán link vào ô **Ảnh** của người đó trong bảng tính. Tải lại trang là thấy ảnh.
+
+**Cách B — ảnh nằm cùng trang web (ảnh tải nhanh hơn):**
+
+1. Vào kho https://github.com/dokimgiapha/dokimgiapha.github.io → mở thư mục `anh` → **Add file → Upload files** → kéo ảnh vào → **Commit changes**.
+2. Đặt tên file **không dấu, không khoảng trắng**, ví dụ `do-kim-ba-quy.jpg`.
+3. Trong bảng tính, ô **Ảnh** chỉ cần ghi tên file: `do-kim-ba-quy.jpg`.
+
+Không dùng được: link Google Photos (photos.app.goo.gl), link Facebook/Zalo, ảnh dán thẳng vào ô bảng tính. Ảnh không hiện thì kiểm tra lại quyền chia sẻ, hoặc mở link ảnh trong cửa sổ ẩn danh xem có xem được không.
 
 ## 2. Đưa file Excel lên Google Drive và chia sẻ
 
