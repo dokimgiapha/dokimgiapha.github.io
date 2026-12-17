@@ -6,7 +6,7 @@ Trang cũng đọc được Google Trang tính (Google Sheets), xem mục *Cách
 
 ## 1. Tạo bảng tính
 
-Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 313 người, 10 đời, 4 chi Giáp – Ất – Bính – Đinh, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://dokimgiapha.github.io/gia-pha-mau-10-doi.xlsx nếu chưa có:
+Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 321 người, có 3 trường hợp con nuôi, 10 đời, 4 chi Giáp – Ất – Bính – Đinh, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://dokimgiapha.github.io/gia-pha-mau-10-doi.xlsx nếu chưa có:
 
 - Trang tính **GiaPha** chứa dữ liệu mẫu: xoá đi rồi nhập dữ liệu dòng họ. Rê chuột vào ô tiêu đề để xem giải thích từng cột; cột Giới tính có danh sách chọn; ID trùng được tô đỏ, ID Cha/Mẹ không tồn tại được tô cam.
 - Trang tính **HuongDan** tóm tắt cách nhập.
@@ -21,6 +21,7 @@ Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 313 người, 
 | Đời | | Đời thứ mấy. Để trống thì tự tính theo cha mẹ. |
 | Chi | | `Chi Giáp`, `Chi Ất`, `Chi Bính`, `Chi Đinh`… (hoặc `Chi 1`, `Chi 2`; ghi `1` cũng được). Chỉ cần ghi cho người đứng đầu chi, con cháu tự thuộc chi của cha/mẹ. Ô lọc chi xếp theo thứ tự thiên can: Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý; sau đó đến Chi Trưởng, Chi Thứ, chi đánh số. |
 | ID Cha, ID Mẹ | | ID của cha, mẹ (để trống nếu không rõ / là dâu, rể) |
+| Con nuôi | | Để trống nếu là con đẻ. Ghi `Có` (hoặc `Con thừa tự`) nếu là con nuôi. Xem mục *Con nuôi* bên dưới. |
 | ID Vợ/Chồng | | ID vợ/chồng. Nhiều vợ ghi `8;9`. Chỉ cần ghi ở một phía. |
 | Thứ tự con | | 1, 2, 3… để sắp xếp anh chị em (mặc định theo năm sinh) |
 | Năm sinh, Năm mất | | Ghi tự do: `1920`, `khoảng 1900`, `12/05/1950` |
@@ -31,6 +32,15 @@ Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 313 người, 
 Thứ tự cột tuỳ ý; tên cột không phân biệt hoa thường/dấu.
 
 **Cách trang hiểu quan hệ:** người có cha/mẹ trong bảng là người trong họ và được vẽ thành nhánh. Người không có cha mẹ nhưng có vợ/chồng là người trong họ thì được coi là dâu/rể và hiện cạnh người đó. Cặp thuỷ tổ (cả hai không có cha mẹ) thì người chồng làm gốc. Nếu gốc là **cụ tổ mẫu** (không rõ cụ ông) thì chỉ nhập cụ bà, các con ghi ID cụ bà vào cột ID Mẹ. **Con trai là cành** (nối dõi, có nhánh tiếp), **con gái là lá** (điểm cuối của nhánh, ghi tên chồng bằng chữ); con của con gái vẫn lưu trong bảng tính và xem được ở bảng chi tiết của người mẹ, nhưng không vẽ thành nhánh. Vợ đứng cạnh chồng, không vẽ thành lá. Bà tổ ở gốc vẫn là cành.
+
+### Con nuôi
+
+- Nhập con nuôi như con đẻ: cột **ID Cha / ID Mẹ** ghi **cha mẹ nuôi**, cột **Con nuôi** ghi `Có` (hoặc `Con thừa tự`, `x`, `Con nuôi` — đều được hiểu là con nuôi).
+- **Con trai nuôi vẫn là cành**: nối dõi, có vợ con, con cháu bình thường. **Con gái nuôi là lá** như con gái đẻ.
+- Trên cây: đường nối từ cha mẹ xuống con nuôi là **nét đứt**, thẻ có nhãn **Con nuôi**; kiểu danh sách có nhãn *con nuôi* cạnh tên. Bảng chi tiết ghi "Con nuôi ông …", mục cha mẹ ghi **Cha nuôi / Mẹ nuôi**, và chuỗi *Các đời trước* đánh dấu đời nào là con nuôi.
+- **Cha mẹ đẻ, năm nhận nuôi, tên khai sinh** ghi ở cột *Ghi chú* (hoặc *Tên khác*). Mỗi người chỉ có một cặp ID Cha/ID Mẹ trên cây — là cha mẹ nuôi.
+- **Con thừa tự** (nhận cháu ruột, thường là con anh em, làm con để giữ hương hỏa): ghi `Con thừa tự`, ID Cha/ID Mẹ là cha mẹ nhận thừa tự, ghi cha đẻ ở *Ghi chú*. Không nhập người đó hai lần.
+- Dữ liệu mẫu có 3 ví dụ: Đỗ Kim Văn Phúc (ID 314, con nuôi ngoài họ, nối dõi tới đời 10), Đỗ Kim Đức Thịnh (ID 320, con thừa tự), Đỗ Thị Kim Liên (ID 321, con gái nuôi).
 
 ### Thêm ảnh
 

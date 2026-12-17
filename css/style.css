@@ -806,3 +806,26 @@ table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; borde
 .to-tien li.ban-than .tt-chu b { font-weight: 700; }
 .tt-ghi { font-size: .86rem; color: var(--chu-phu); margin: 0 0 8px; }
 
+/* ===================== Con nuôi ===================== */
+/* Đường nối nét đứt từ cha mẹ xuống con nuôi */
+.cay li.nuoi::after { border-left-style: dashed; }
+.cay li.nuoi:last-child::before { border-right-style: dashed; }
+.cay ul:has(> li.nuoi:only-child)::before { border-left-style: dashed; }
+.the .nhan.nhan-nuoi, .la-the .nhan.nhan-nuoi {
+  background: #fff; color: var(--canh);
+  border: 1px dashed var(--canh);
+}
+.vach-nuoi {
+  display: inline-block; width: 16px; height: 0;
+  border-top: 2.5px dashed var(--canh);
+}
+.tag-nuoi {
+  display: inline-block; margin-left: 6px; padding: 0 6px;
+  font-size: .68rem; font-weight: 600; line-height: 1.5;
+  color: var(--canh); border: 1px dashed var(--canh); border-radius: 8px;
+  vertical-align: 2px; white-space: nowrap;
+}
+/* Kiểu danh sách: vạch nối của con nuôi nét đứt */
+.cay-dong .nhanh-dong.nuoi > .cap-dong > .hang,
+.cay-dong .nhanh-dong.nuoi > .hang { border-left-style: dashed; }
+

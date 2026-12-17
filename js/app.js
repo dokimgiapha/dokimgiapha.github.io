@@ -56,6 +56,7 @@
     ngheNghiep: ['nghenghiep', 'nghenghiepchucvu', 'chucvu', 'hocvi', 'congviec'],
     ghiChu: ['ghichu', 'tieusu', 'note', 'notes'],
     anh: ['anh', 'hinh', 'hinhanh', 'photo', 'linkanh', 'anhdaidien'],
+    conNuoi: ['connuoi', 'nuoi', 'quanhevoichame', 'quanhe', 'loaicon', 'condeconnuoi'],
   };
 
   function timCot(header) {
@@ -70,6 +71,13 @@
       if (i >= 0) { cot[ten] = i; daDung.add(i); }
     }
     return cot;
+  }
+
+  // Cột "Con nuôi": ghi Có / x / Con nuôi … là con nuôi; để trống, Không, Con đẻ là con đẻ
+  function laConNuoi(v) {
+    const k = khoa(v);
+    if (!k || /^(khong|ko|no|false|0|conde|de|ruot|conruot)$/.test(k)) return false;
+    return /nuoi|thuatu|^(co|x|v|yes|true|1)$/.test(k);
   }
 
   function gioi(v) {
@@ -110,6 +118,7 @@
         namSinh: lay(r, 'namSinh'), namMat: lay(r, 'namMat'),
         ngayGio: lay(r, 'ngayGio'), noiSinh: lay(r, 'noiSinh'), noiAnTang: lay(r, 'noiAnTang'),
         ngheNghiep: lay(r, 'ngheNghiep'), ghiChu: lay(r, 'ghiChu'), anh: linkAnh(lay(r, 'anh')) || anhTheoMa(id),
+        conNuoi: laConNuoi(lay(r, 'conNuoi')),
         con: [],
       });
     });
@@ -232,8 +241,9 @@
   // Mẹ hoặc cha để mô tả "con ông/bà …"
   function moTaCon(p) {
     const ch = p.cha ? nguoi_(p.cha) : null, me = p.me ? nguoi_(p.me) : null;
-    if (ch) return `con ông ${ch.hoTen}`;
-    if (me) return `con bà ${me.hoTen}`;
+    const c = p.conNuoi ? 'con nuôi' : 'con';
+    if (ch) return `${c} ông ${ch.hoTen}`;
+    if (me) return `${c} bà ${me.hoTen}`;
     return '';
   }
   const nguoi_ = (id) => DL.nguoi.get(id);
@@ -319,6 +329,7 @@
     <span class="ct-nguoi nam">${KH_NAM}Nam</span><span class="ct-nguoi nu">${KH_NU}Nữ</span>
     <span><i class="vach-canh"></i>Con trai — cành</span>
     <span class="ct-la"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5C4.5 11 10 5 20 4c-.6 10-6.5 15.5-15.5 15.5z"/><path d="M4.5 19.5L13 11"/></svg>Con gái — lá</span>
+    <span><i class="vach-nuoi"></i>Con nuôi</span>
     <span>${KH_VC}Vợ đứng cạnh chồng</span><span><i class="cham mat"></i>Đã mất</span>
   </div>`;
 
@@ -331,6 +342,7 @@
       ${anhHtml(p)}
       <div class="ten">${esc(tenGoi(p))}</div>
       <div class="nam-song">${esc(namSong(p))}</div>
+      ${p.conNuoi && !phu ? '<div class="nhan nhan-nuoi">Con nuôi</div>' : ''}
       ${nhan ? `<div class="nhan">${esc(nhan)}</div>` : ''}
     </div>`;
   }
@@ -366,7 +378,7 @@
     const vcs = dsVoChong(p);
     const con = conLoc(id);
     const dong = dongLai.has(id);
-    let h = `<li class="${con.length ? 'co-nut-mo' : ''}">
+    let h = `<li class="${con.length ? 'co-nut-mo' : ''} ${p.conNuoi ? 'nuoi' : ''}">
       <div class="cap ${vcs.length ? 'co-vo-chong' : ''}">
         <span class="doi-nhan">Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}</span>
         ${theHtml(p, false, nhan)}
@@ -386,7 +398,7 @@
   // Con gái: chiếc lá treo trên cành của cha, không có cành con; chồng ghi bằng chữ
   function laHtml(p, nhan) {
     const ch = tenChong(p);
-    return `<li class="la">
+    return `<li class="la ${p.conNuoi ? 'nuoi' : ''}">
       <div class="the la-the ${p.gioi} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
         <span class="doi-nhan">Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}</span>
         <span class="la-icon">${KH_LA}</span>
@@ -394,6 +406,7 @@
         <div class="ten">${esc(p.hoTen)}</div>
         <div class="nam-song">${esc(namSong(p))}</div>
         ${ch ? `<div class="la-chong">Chồng: ${esc(ch)}</div>` : ''}
+        ${p.conNuoi ? '<div class="nhan nhan-nuoi">Con nuôi</div>' : ''}
         ${nhan ? `<div class="nhan">${esc(nhan)}</div>` : ''}
       </div>
     </li>`;
@@ -444,11 +457,11 @@
       .filter(Boolean).join(' · ');
     if (p.laLa) {
       const ch = tenChong(p);
-      return `<div class="nhanh-dong">
+      return `<div class="nhanh-dong ${p.conNuoi ? 'nuoi' : ''}">
         <div class="hang la-hang ${p.gioi} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(id)}">
           <span class="mo-dong la-icon">${KH_LA}</span>
           ${anhHtml(p)}
-          <div class="hang-chu"><b>${esc(p.hoTen)}</b><small>${esc([phu, ch ? 'Chồng: ' + ch : ''].filter(Boolean).join(' · '))}</small></div>
+          <div class="hang-chu"><b>${esc(p.hoTen)}${p.conNuoi ? '<span class="tag-nuoi">con nuôi</span>' : ''}</b><small>${esc([phu, ch ? 'Chồng: ' + ch : ''].filter(Boolean).join(' · '))}</small></div>
         </div>
       </div>`;
     }
@@ -457,14 +470,14 @@
         ${anhHtml(v)}
         <div class="hang-chu"><b><em>${esc(vaiVoChong(v, p))}</em> ${esc(v.hoTen)}</b><small>${esc(namSong(v) || '\u00a0')}</small></div>
       </div>`).join('');
-    return `<div class="nhanh-dong">
+    return `<div class="nhanh-dong ${p.conNuoi ? 'nuoi' : ''}">
       <div class="cap-dong ${vcs.length ? 'co-vc' : ''}">
       <div class="hang ${p.gioi} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(id)}">
         ${con.length
           ? `<button class="mo-dong ${dong ? '' : 'mo'}" data-mo="${esc(id)}" aria-label="${dong ? 'Mở' : 'Thu gọn'} các con">${MUI_TEN}</button>`
           : '<span class="mo-dong trong"></span>'}
         ${anhHtml(p)}
-        <div class="hang-chu"><b>${esc(p.hoTen)}</b><small>${esc(phu)}</small></div>
+        <div class="hang-chu"><b>${esc(p.hoTen)}${p.conNuoi ? '<span class="tag-nuoi">con nuôi</span>' : ''}</b><small>${esc(phu)}</small></div>
         ${con.length && dong ? `<span class="dem">+${demHauDue(id)}</span>` : ''}
       </div>
       ${vcHtml}
@@ -687,7 +700,7 @@
       return `<li class="${a.gioi} ${banThan ? 'ban-than' : ''}">
         <button class="tt-muc" data-xem="${esc(a.id)}">
           ${anhHtml(a)}
-          <span class="tt-chu"><small>Đời ${a.doi} · ${esc(nhan)}</small><b>${esc(a.hoTen)}</b>
+          <span class="tt-chu"><small>Đời ${a.doi} · ${esc(nhan)}${a.conNuoi ? ' · con nuôi' : ''}</small><b>${esc(a.hoTen)}</b>
           ${namSong(a) || kem ? `<small>${esc([namSong(a), kem].filter(Boolean).join(' · '))}</small>` : ''}</span>
         </button></li>`;
     };
@@ -712,6 +725,8 @@
     const dong = (nhan, gt) => (gt ? `<dt>${nhan}</dt><dd>${esc(gt)}</dd>` : '');
     const quanHe = (nhan, ds, vai) => (ds.length ? `<h3>${nhan}</h3><div class="chip-ds">${ds.map((x) => chip(x, vai ? vai(x) : '')).join('')}</div>` : '');
     const vcs = dsVoChong(p);
+    const vaiCon = (x) => { const c = DL.nguoi.get(x);
+      return (c.gioi === 'nam' ? 'Con trai' : c.gioi === 'nu' ? 'Con gái' : 'Con') + (c.conNuoi ? ' nuôi' : ''); };
     // Con: nếu có nhiều vợ/chồng thì chia nhóm theo mẹ (hoặc cha)
     let conHtml = '';
     if (vcs.length > 1 && p.con.length) {
@@ -724,11 +739,11 @@
       for (const [kia, ds] of nhom) {
         const k = kia && DL.nguoi.get(kia);
         conHtml += quanHe(k ? `Con với ${k.gioi === 'nam' ? 'ông' : 'bà'} ${esc(k.hoTen)} (${ds.length})` : `Con (${ds.length})`, ds,
-          (x) => (DL.nguoi.get(x).gioi === 'nam' ? 'Con trai' : DL.nguoi.get(x).gioi === 'nu' ? 'Con gái' : ''));
+          vaiCon);
       }
     } else {
       conHtml = quanHe(`Con (${p.con.length})`, p.con,
-        (x) => (DL.nguoi.get(x).gioi === 'nam' ? 'Con trai' : DL.nguoi.get(x).gioi === 'nu' ? 'Con gái' : ''));
+        vaiCon);
     }
     const anhEm = [];
     for (const ch of [p.cha, p.me]) {
@@ -740,7 +755,7 @@
       <div class="ct-dau ${p.gioi}">
         ${anhHtml(p)}
         <h2>${esc(p.hoTen)}</h2>
-        <div class="phu">${tenGioi(p) ? tenGioi(p) + ' · ' : ''}Đời thứ ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${nguon}${p.tenKhac ? ' · ' + esc(p.tenKhac) : ''}</div>
+        <div class="phu">${tenGioi(p) ? tenGioi(p) + ' · ' : ''}Đời thứ ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${nguon}${p.conNuoi ? ' · Con nuôi' : ''}${p.tenKhac ? ' · ' + esc(p.tenKhac) : ''}</div>
       </div>
       <div class="ct-than">
         <dl>
@@ -752,10 +767,11 @@
           ${dong('Nơi an táng', p.noiAnTang)}
           ${dong('Nghề nghiệp', p.ngheNghiep)}
           ${dong('Thuộc chi', p.chi)}
+          ${p.conNuoi ? dong('Quan hệ', moTaCon(p) ? moTaCon(p).replace(/^c/, 'C') : 'Con nuôi') : ''}
         </dl>
         ${p.ghiChu ? `<h3>Ghi chú</h3><div class="ghi-chu">${esc(p.ghiChu)}</div>` : ''}
         ${toTienHtml(p)}
-        ${quanHe('Cha mẹ', [p.cha, p.me].filter(Boolean), (x) => (x === p.cha ? 'Cha' : 'Mẹ'))}
+        ${quanHe(p.conNuoi ? 'Cha mẹ nuôi' : 'Cha mẹ', [p.cha, p.me].filter(Boolean), (x) => (x === p.cha ? 'Cha' : 'Mẹ') + (p.conNuoi ? ' nuôi' : ''))}
         ${quanHe(p.gioi === 'nu' ? 'Chồng' : p.gioi === 'nam' ? (vcs.length > 1 ? 'Các bà vợ' : 'Vợ') : 'Vợ / Chồng', vcs.map((v) => v.id), (x) => vaiVoChong(DL.nguoi.get(x), p))}
         ${conHtml}
         ${quanHe('Anh chị em', anhEm)}
