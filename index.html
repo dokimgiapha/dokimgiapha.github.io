@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5e1212">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Gia Phả Dòng Họ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=16">
+</head>
+<body>
+  <header class="dau-trang">
+    <div class="tieu-de">
+      <h1 id="tenDongHo">Gia Phả Dòng Họ</h1>
+      <p id="moTa"></p>
+    </div>
+    <div class="thong-ke" id="thongKe"></div>
+  </header>
+
+  <nav class="thanh-cong-cu">
+    <div class="tab" role="tablist">
+      <button class="tab-nut dang-chon" data-view="cay" role="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 9H6v5M12 9h6v5M6 14v2M18 14v2M12 9v7"/><circle cx="12" cy="3.5" r="1.5"/><rect x="3.5" y="16" width="5" height="4" rx="1"/><rect x="9.5" y="16" width="5" height="4" rx="1"/><rect x="15.5" y="16" width="5" height="4" rx="1"/></svg>
+        <span>Cây phả hệ</span>
+      </button>
+      <button class="tab-nut" data-view="doi" role="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.3"/><circle cx="4" cy="12" r="1.3"/><circle cx="4" cy="18" r="1.3"/></svg>
+        <span>Theo đời</span>
+      </button>
+      <button class="tab-nut" data-view="gio" role="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span>Ngày giỗ</span>
+      </button>
+    </div>
+    <div class="tim-kiem">
+      <input id="oTim" type="search" placeholder="Tìm theo tên…" autocomplete="off" enterkeyhint="search">
+      <ul id="ketQuaTim" class="ket-qua-tim" hidden></ul>
+    </div>
+    <select id="locChi" class="chon-chi" title="Lọc theo chi" hidden>
+      <option value="">Tất cả chi</option>
+    </select>
+    <button id="nutTaiLai" class="nut nut-tai-lai" title="Tải lại dữ liệu mới nhất">↻<span> Cập nhật</span></button>
+  </nav>
+
+  <main>
+    <section id="view-cay" class="view dang-hien">
+      <div class="che-do" role="group" aria-label="Kiểu xem cây">
+        <button data-che-do="danh-sach">Danh sách</button>
+        <button data-che-do="so-do">Sơ đồ</button>
+      </div>
+      <div id="khungCay" class="khung-cay">
+        <div id="sanKhau" class="san-khau"></div>
+      </div>
+      <div id="cayDong" class="cay-dong" hidden></div>
+      <div class="dieu-khien-zoom">
+        <button class="nut" id="zoomVao" title="Phóng to">+</button>
+        <button class="nut" id="zoomRa" title="Thu nhỏ">−</button>
+        <button class="nut" id="zoomVua" title="Vừa màn hình">⤢</button>
+        <button class="nut" id="moHet" title="Mở rộng tất cả">Mở hết</button>
+        <button class="nut" id="thuHet" title="Thu gọn tất cả">Thu gọn</button>
+      </div>
+    </section>
+    <section id="view-doi" class="view"></section>
+    <section id="view-gio" class="view"></section>
+  </main>
+
+  <footer class="trang-thai">
+    <span id="trangThai">Đang tải dữ liệu…</span>
+    <details id="canhBao" hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+  </footer>
+
+  <aside id="chiTiet" class="chi-tiet" aria-hidden="true">
+    <button class="dong" id="dongChiTiet" title="Đóng" aria-label="Đóng">×</button>
+    <div id="noiDungChiTiet"></div>
+  </aside>
+
+  <script src="config.js?v=16"></script>
+  <script src="js/du-lieu-mau.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+</body>
+</html>
