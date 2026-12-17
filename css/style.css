@@ -514,7 +514,8 @@ table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; borde
     border-bottom-width: 2px;
   }
   .tieu-de h1 { font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tieu-de p { display: none; }
+  .tieu-de p { font-size: .76rem; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tieu-de p:empty { display: none; }
   .dau-trang > * { min-width: 0; }
   .thong-ke {
     flex-wrap: nowrap; overflow-x: auto; gap: 6px; min-width: 0;
