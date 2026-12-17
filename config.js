@@ -30,6 +30,12 @@ window.GIAPHA_CONFIG = {
   //     https://docs.google.com/spreadsheets/d/1AbC.../edit#gid=0
   sheetUrl: "https://docs.google.com/spreadsheets/d/1U4r3v_2cYh65euSlkMAjm8AkjNqT8iGFeuZFqjV7-q4/edit?usp=sharing",
 
+  // ---------- ẢNH CHÂN DUNG ----------
+  // Link thư mục ảnh trên Google Drive (chia sẻ "Bất kỳ ai có đường liên kết").
+  // Đặt tên mỗi ảnh là MÃ SỐ (cột ID) của người đó, ví dụ 20.jpg — trang tự ghép ảnh.
+  // Ô "Ảnh" trong bảng tính (nếu có) được ưu tiên hơn ảnh trong thư mục.
+  anhThuMuc: "https://drive.google.com/drive/folders/11IFxIuXpdv_orbd0uLA-f0OTiXDuTezE?usp=sharing",
+
   // Tên trang tính (tab), chỉ dùng với dạng link số 2. Để "" sẽ lấy theo gid trong link.
   sheetName: "",
 

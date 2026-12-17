@@ -109,7 +109,7 @@
         thuTu: parseFloat(lay(r, 'thuTu')) || 999,
         namSinh: lay(r, 'namSinh'), namMat: lay(r, 'namMat'),
         ngayGio: lay(r, 'ngayGio'), noiSinh: lay(r, 'noiSinh'), noiAnTang: lay(r, 'noiAnTang'),
-        ngheNghiep: lay(r, 'ngheNghiep'), ghiChu: lay(r, 'ghiChu'), anh: linkAnh(lay(r, 'anh')),
+        ngheNghiep: lay(r, 'ngheNghiep'), ghiChu: lay(r, 'ghiChu'), anh: linkAnh(lay(r, 'anh')) || anhTheoMa(id),
         con: [],
       });
     });
@@ -239,6 +239,20 @@
   const nguoi_ = (id) => DL.nguoi.get(id);
 
   // Link Google Drive → link ảnh hiển thị được
+  // Ảnh trong thư mục Drive (config.js → anhThuMuc), đặt tên theo mã số; danh sách nằm ở anh.json
+  let ANH_THEO_MA = {};
+  function anhTheoMa(id) {
+    const f = ANH_THEO_MA[id] || ANH_THEO_MA[String(id).trim().toUpperCase()] || ANH_THEO_MA[String(id).trim().toLowerCase()];
+    return f ? `https://lh3.googleusercontent.com/d/${f}=w400` : '';
+  }
+  async function napAnh() {
+    if (!(CFG.anhThuMuc || '').trim()) return;
+    try {
+      const r = await fetch('anh.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' });
+      if (r.ok) ANH_THEO_MA = await r.json();
+    } catch (_) { /* không có ảnh thì thôi */ }
+  }
+
   // Ảnh: link chia sẻ Google Drive, link ảnh bất kỳ, hoặc tên file trong thư mục anh/ của trang
   function linkAnh(u) {
     u = (u || '').trim();
@@ -1048,6 +1062,7 @@
   }
 
   async function taiDuLieu(lamMoi) {
+    await napAnh();
     const nguon = nguonDuLieu();
     if (!nguon) {
       hienThi(docCSV(window.MAU_CSV || ''));
