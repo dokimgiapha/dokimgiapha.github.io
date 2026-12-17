@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+  <!-- Hoa sen: lá xanh, hoa hồng, nụ sen -->
+  <defs>
+    <linearGradient id="la" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc24a"/><stop offset="1" stop-color="#2f7d2c"/></linearGradient>
+    <linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ef"/><stop offset=".6" stop-color="#f58bb4"/><stop offset="1" stop-color="#d94c86"/></linearGradient>
+    <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#f3a2c4"/></linearGradient>
+  </defs>
+  <!-- lá sen -->
+  <ellipse cx="34" cy="98" rx="30" ry="16" fill="url(#la)"/>
+  <path d="M34 98L8 94M34 98L16 108M34 98L36 114M34 98L58 108M34 98L60 94" stroke="#bfe39b" stroke-width="1.2"/>
+  <ellipse cx="92" cy="104" rx="22" ry="11" fill="url(#la)" opacity=".9"/>
+  <!-- cuống -->
+  <path d="M64 86V48M88 96C92 70 96 50 98 30" stroke="#4c9a35" stroke-width="3" fill="none"/>
+  <!-- hoa nở -->
+  <g stroke="#c93f78" stroke-width=".8">
+    <path d="M64 88c-20-2-32-12-34-22 12 0 24 8 34 22z" fill="url(#ca)"/>
+    <path d="M64 88c20-2 32-12 34-22-12 0-24 8-34 22z" fill="url(#ca)"/>
+    <path d="M64 88c-14-8-18-22-14-34 10 6 15 20 14 34z" fill="url(#cb)"/>
+    <path d="M64 88c14-8 18-22 14-34-10 6-15 20-14 34z" fill="url(#cb)"/>
+    <path d="M64 88c-7-12-6-28 0-40 6 12 7 28 0 40z" fill="url(#ca)"/>
+  </g>
+  <ellipse cx="64" cy="76" rx="7" ry="3" fill="#f6c736"/>
+  <!-- nụ sen -->
+  <path d="M98 30c-8-6-8-18 0-26 8 8 8 20 0 26z" fill="url(#ca)" stroke="#c93f78" stroke-width=".8"/>
+  <path d="M98 30c-4-6-4-14 0-20" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>
+</svg>

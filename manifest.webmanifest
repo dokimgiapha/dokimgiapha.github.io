@@ -3,8 +3,8 @@
   "short_name": "Họ Đỗ Kim",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#3d0604",
-  "theme_color": "#3d0604",
+  "background_color": "#d42a1f",
+  "theme_color": "#d42a1f",
   "lang": "vi",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
