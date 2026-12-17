@@ -538,17 +538,28 @@
     ns = kep(ns, 0.12, 2.5);
     tx = mx - (mx - tx) * (ns / sc); ty = my - (my - ty) * (ns / sc); sc = ns; apDung();
   }
-  function vuaManHinh() {
+  // toanBo = true: thu nhỏ cho thấy cả cây (nút ⤢). Mặc định: cỡ chữ dễ đọc, đặt người gốc ở giữa màn hình.
+  function vuaManHinh(toanBo) {
     const w = sanKhau.offsetWidth, h = sanKhau.offsetHeight;
     const vw = khung.clientWidth, vh = khung.clientHeight;
     if (!w || !vw) return false;
-    sc = kep(Math.min(vw / w, vh / h, 1), 0.12, 1);
-    if (sc < 0.45 && w > vw) {            // cây quá rộng: ưu tiên dễ đọc, đặt phần gốc ở giữa
-      sc = kep(Math.max(sc, 0.45), 0.12, 1);
+    const vua = Math.min(vw / w, (vh - cheDoCao()) / h, 1);
+    sc = toanBo === true ? kep(vua, 0.12, 1) : kep(Math.max(vua, laDienThoai() ? 0.72 : 0.9), 0.12, 1);
+    ty = Math.max(cheDoCao(), h * sc < vh ? (vh - h * sc) / 2 : cheDoCao());
+    if (w * sc <= vw) {
+      tx = (vw - w * sc) / 2;
+    } else {                              // cây rộng hơn màn hình: căn người gốc vào giữa
+      tx = vw / 2 - tamGoc(sanKhau.querySelector('.cay > li > .cap .the'), w / 2) * sc;
     }
-    tx = (vw - w * sc) / 2; ty = Math.max(cheDoCao(), h * sc < vh ? (vh - h * sc) / 2 : 10);
     apDung();
     return true;
+  }
+  // Toạ độ tâm của thẻ gốc trong sân khấu (chưa phóng to)
+  function tamGoc(the, macDinh) {
+    if (!the) return macDinh;
+    let x = the.offsetWidth / 2, e = the;
+    while (e && e !== sanKhau) { x += e.offsetLeft; e = e.offsetParent; }
+    return e === sanKhau ? x : macDinh;
   }
   // chừa chỗ cho nút Danh sách/Sơ đồ (và chú thích trên điện thoại)
   const cheDoCao = () => (laDienThoai() ? 100 : ($('.che-do').offsetHeight || 0) + 14);
@@ -614,7 +625,7 @@
   const zoomGiua = (f) => zoomTai(sc * f, khung.clientWidth / 2, khung.clientHeight / 2);
   $('#zoomVao').onclick = () => zoomGiua(1.25);
   $('#zoomRa').onclick = () => zoomGiua(0.8);
-  $('#zoomVua').onclick = vuaManHinh;
+  $('#zoomVua').onclick = () => vuaManHinh(true);
   $('#moHet').onclick = () => { dongLai.clear(); veCay(); vuaManHinh(); };
   $('#thuHet').onclick = () => {
     dongLai.clear();
@@ -1035,7 +1046,7 @@
   function hienThi(rows) {
     DL = xayDung(rows);
     // Lần đầu: thu gọn từ đời cấu hình (điện thoại mặc định mở 3 đời cho dễ xem)
-    const moDen = CFG.moRongDenDoi > 0 ? CFG.moRongDenDoi : (laDienThoai() ? 3 : 0);
+    const moDen = CFG.moRongDenDoi > 0 ? CFG.moRongDenDoi : 3;   // mặc định mở sẵn 3 đời đầu
     if (lanDauVe && moDen > 0) {
       for (const p of DL.nguoi.values()) if (p.doi >= moDen && DL.conCay.has(p.id)) dongLai.add(p.id);
     }
