@@ -338,7 +338,7 @@
   let lanDauVe = true;
 
   function theHtml(p, phu, nhan) {
-    return `<div class="the ${p.gioi} ${phu ? 'phu' : ''} ${p.laNut ? '' : 'ngoai'} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
+    return `<div class="the ${p.gioi} ${phu ? 'phu' : ''} ${p.conNuoi && !phu ? 'the-nuoi' : ''} ${p.laNut ? '' : 'ngoai'} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
       ${anhHtml(p)}
       <div class="ten">${esc(tenGoi(p))}</div>
       <div class="nam-song">${esc(namSong(p))}</div>
@@ -380,7 +380,7 @@
     const dong = dongLai.has(id);
     let h = `<li class="${con.length ? 'co-nut-mo' : ''} ${p.conNuoi ? 'nuoi' : ''}">
       <div class="cap ${vcs.length ? 'co-vo-chong' : ''}">
-        <span class="doi-nhan">Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}</span>
+        <span class="doi-nhan ${p.conNuoi ? 'doi-nuoi' : ''}">Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}</span>
         ${theHtml(p, false, nhan)}
         ${vcs.map((v) => `<span class="noi-vc" title="Vợ chồng">${KH_VC}</span>${theHtml(v, true, vaiVoChong(v, p))}`).join('')}
       </div>`;
@@ -399,7 +399,7 @@
   function laHtml(p, nhan) {
     const ch = tenChong(p);
     return `<li class="la ${p.conNuoi ? 'nuoi' : ''}">
-      <div class="the la-the ${p.gioi} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
+      <div class="the la-the ${p.gioi} ${p.conNuoi ? 'the-nuoi' : ''} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
         <span class="doi-nhan">Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}</span>
         <span class="la-icon">${KH_LA}</span>
         ${anhHtml(p)}
@@ -664,7 +664,7 @@
   const chiTiet = $('#chiTiet');
   function chip(id, vai) {
     const p = DL.nguoi.get(id);
-    return `<button class="chip ${p.gioi}" data-xem="${esc(id)}">${p.gioi ? `<span class="gt-chu ${p.gioi}">${p.gioi === 'nam' ? KH_NAM : KH_NU}</span>` : ''}${vai ? `<em>${esc(vai)}</em> ` : ''}${esc(p.hoTen)}${p.namSinh ? ` <small>(${esc(p.namSinh)})</small>` : ''}</button>`;
+    return `<button class="chip ${p.gioi} ${/nuôi/.test(vai || '') ? 'nuoi' : ''}" data-xem="${esc(id)}">${p.gioi ? `<span class="gt-chu ${p.gioi}">${p.gioi === 'nam' ? KH_NAM : KH_NU}</span>` : ''}${vai ? `<em>${esc(vai)}</em> ` : ''}${esc(p.hoTen)}${p.namSinh ? ` <small>(${esc(p.namSinh)})</small>` : ''}</button>`;
   }
   /* ---------- Các đời trước: chuỗi tổ tiên theo dòng trên cây ---------- */
   function xungHo(k, gioi) {           // k = số đời tính ngược lên
@@ -697,7 +697,7 @@
         const c = DL.nguoi.get(x.conId), kia = c.cha === x.id ? c.me : c.cha;
         if (kia) { const k = DL.nguoi.get(kia); kem = `${vaiVoChong(k, a)}: ${k.hoTen}`; }
       }
-      return `<li class="${a.gioi} ${banThan ? 'ban-than' : ''}">
+      return `<li class="${a.gioi} ${banThan ? 'ban-than' : ''} ${a.conNuoi ? 'nuoi-dong' : ''}">
         <button class="tt-muc" data-xem="${esc(a.id)}">
           ${anhHtml(a)}
           <span class="tt-chu"><small>Đời ${a.doi} · ${esc(nhan)}${a.conNuoi ? ' · con nuôi' : ''}</small><b>${esc(a.hoTen)}</b>
@@ -755,7 +755,7 @@
       <div class="ct-dau ${p.gioi}">
         ${anhHtml(p)}
         <h2>${esc(p.hoTen)}</h2>
-        <div class="phu">${tenGioi(p) ? tenGioi(p) + ' · ' : ''}Đời thứ ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${nguon}${p.conNuoi ? ' · Con nuôi' : ''}${p.tenKhac ? ' · ' + esc(p.tenKhac) : ''}</div>
+        <div class="phu">${tenGioi(p) ? tenGioi(p) + ' · ' : ''}Đời thứ ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${nguon}${p.conNuoi ? ' · <span class="tag-nuoi">Con nuôi</span>' : ''}${p.tenKhac ? ' · ' + esc(p.tenKhac) : ''}</div>
       </div>
       <div class="ct-than">
         <dl>

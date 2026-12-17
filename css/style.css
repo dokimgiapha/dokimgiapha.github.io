@@ -806,26 +806,40 @@ table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; borde
 .to-tien li.ban-than .tt-chu b { font-weight: 700; }
 .tt-ghi { font-size: .86rem; color: var(--chu-phu); margin: 0 0 8px; }
 
-/* ===================== Con nuôi ===================== */
-/* Đường nối nét đứt từ cha mẹ xuống con nuôi */
-.cay li.nuoi::after { border-left-style: dashed; }
-.cay li.nuoi:last-child::before { border-right-style: dashed; }
-.cay ul:has(> li.nuoi:only-child)::before { border-left-style: dashed; }
+/* ===================== Con nuôi: màu tím riêng ===================== */
+:root { --nuoi: #7b4aa8; --nuoi-nen: #f4eefa; --nuoi-vien: #c9b2e0; }
+/* Đường nối nét đứt màu tím từ cha mẹ xuống con nuôi */
+.cay li.nuoi::after { border-left: 2px dashed var(--nuoi); }
+.cay li.nuoi:last-child::before { border-right: 2px dashed var(--nuoi); }
+.cay ul:has(> li.nuoi:only-child)::before { border-left: 2px dashed var(--nuoi); }
+/* Thẻ con nuôi: nền tím nhạt, viền tím nét đứt (giữ vạch màu nam/nữ ở trên) */
+.the.the-nuoi { background: var(--nuoi-nen); border: 1.5px dashed var(--nuoi); border-top-width: 4px; border-top-style: solid; }
+.the.the-nuoi.nam { border-top-color: var(--nam); }
+.the.the-nuoi.nu { border-top-color: var(--nu); }
+.the.la-the.the-nuoi { background: linear-gradient(160deg, var(--nuoi-nen) 55%, var(--la-nen)); }
+.the.the-nuoi .doi-nhan { background: var(--nuoi); }
 .the .nhan.nhan-nuoi, .la-the .nhan.nhan-nuoi {
-  background: #fff; color: var(--canh);
-  border: 1px dashed var(--canh);
+  background: var(--nuoi); color: #fff; border: 0;
 }
 .vach-nuoi {
   display: inline-block; width: 16px; height: 0;
-  border-top: 2.5px dashed var(--canh);
+  border-top: 2.5px dashed var(--nuoi);
 }
 .tag-nuoi {
-  display: inline-block; margin-left: 6px; padding: 0 6px;
-  font-size: .68rem; font-weight: 600; line-height: 1.5;
-  color: var(--canh); border: 1px dashed var(--canh); border-radius: 8px;
+  display: inline-block; margin-left: 6px; padding: 0 7px;
+  font-size: .68rem; font-weight: 600; line-height: 1.6;
+  color: #fff; background: var(--nuoi); border-radius: 8px;
   vertical-align: 2px; white-space: nowrap;
 }
-/* Kiểu danh sách: vạch nối của con nuôi nét đứt */
+/* Kiểu danh sách: dòng con nuôi nền tím nhạt, vạch trái tím nét đứt */
 .cay-dong .nhanh-dong.nuoi > .cap-dong > .hang,
-.cay-dong .nhanh-dong.nuoi > .hang { border-left-style: dashed; }
-
+.cay-dong .nhanh-dong.nuoi > .hang {
+  background: var(--nuoi-nen);
+  border-left: 4px dashed var(--nuoi);
+  box-shadow: inset 0 0 0 1px var(--nuoi-vien);
+}
+/* Bảng chi tiết */
+.ct-than dd .tag-nuoi { margin-left: 0; }
+.chip.nuoi { border-left-color: var(--nuoi) !important; background: var(--nuoi-nen); }
+.to-tien li.nuoi-dong .tt-chu small:first-child { color: var(--nuoi); }
+.doi-nhan.doi-nuoi { background: var(--nuoi); }

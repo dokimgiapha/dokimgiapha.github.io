@@ -37,7 +37,7 @@ Thứ tự cột tuỳ ý; tên cột không phân biệt hoa thường/dấu.
 
 - Nhập con nuôi như con đẻ: cột **ID Cha / ID Mẹ** ghi **cha mẹ nuôi**, cột **Con nuôi** ghi `Có` (hoặc `Con thừa tự`, `x`, `Con nuôi` — đều được hiểu là con nuôi).
 - **Con trai nuôi vẫn là cành**: nối dõi, có vợ con, con cháu bình thường. **Con gái nuôi là lá** như con gái đẻ.
-- Trên cây: đường nối từ cha mẹ xuống con nuôi là **nét đứt**, thẻ có nhãn **Con nuôi**; kiểu danh sách có nhãn *con nuôi* cạnh tên. Bảng chi tiết ghi "Con nuôi ông …", mục cha mẹ ghi **Cha nuôi / Mẹ nuôi**, và chuỗi *Các đời trước* đánh dấu đời nào là con nuôi.
+- Trên cây: con nuôi có **màu tím** riêng: thẻ nền tím nhạt viền tím nét đứt, đường nối từ cha mẹ xuống là **nét đứt màu tím**, nhãn **Con nuôi** màu tím; kiểu danh sách: dòng nền tím, nhãn *con nuôi* cạnh tên. Bảng chi tiết ghi "Con nuôi ông …", mục cha mẹ ghi **Cha nuôi / Mẹ nuôi**, và chuỗi *Các đời trước* đánh dấu đời nào là con nuôi.
 - **Cha mẹ đẻ, năm nhận nuôi, tên khai sinh** ghi ở cột *Ghi chú* (hoặc *Tên khác*). Mỗi người chỉ có một cặp ID Cha/ID Mẹ trên cây — là cha mẹ nuôi.
 - **Con thừa tự** (nhận cháu ruột, thường là con anh em, làm con để giữ hương hỏa): ghi `Con thừa tự`, ID Cha/ID Mẹ là cha mẹ nhận thừa tự, ghi cha đẻ ở *Ghi chú*. Không nhập người đó hai lần.
 - Dữ liệu mẫu có 3 ví dụ: Đỗ Kim Văn Phúc (ID 314, con nuôi ngoài họ, nối dõi tới đời 10), Đỗ Kim Đức Thịnh (ID 320, con thừa tự), Đỗ Thị Kim Liên (ID 321, con gái nuôi).
