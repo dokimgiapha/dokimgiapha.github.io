@@ -3,10 +3,10 @@
 // ============================================================
 window.GIAPHA_CONFIG = {
   // Tên hiển thị trên đầu trang
-  tenDongHo: "Gia Phả Dòng Họ",
+  tenDongHo: "Gia Phả Họ Đỗ Kim",
 
   // Dòng mô tả ngắn (quê quán, nhà thờ họ...). Để "" nếu không cần.
-  moTa: "Lưu giữ cội nguồn — Truyền nối muôn đời",
+  moTa: "Xóm 1 - Thôn Bạch Liên, xã Hồng Vân, TP Hà Nội",
 
   // ---------- CÁCH 1: đọc thẳng file Excel (.xlsx) trên Google Drive ----------
   // Dán link chia sẻ của file Excel, ví dụ:
