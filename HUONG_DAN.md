@@ -36,7 +36,16 @@ Thứ tự cột tuỳ ý; tên cột không phân biệt hoa thường/dấu.
 
 Có ảnh thì trang hiện ảnh thay cho hình người (vẫn có dấu nam/nữ nhỏ ở góc), trên cây, danh sách và bảng chi tiết. Nên dùng ảnh **vuông, chụp rõ mặt**, khoảng 400×400 điểm ảnh, dưới 300 KB (ảnh quá lớn làm trang tải chậm trên điện thoại). Có hai cách:
 
-**Cách A — ảnh trên Google Drive (dễ nhất, sửa được từ điện thoại):**
+**Cách chính — thư mục ảnh đặt tên theo mã số (không cần dán link):**
+
+1. Thư mục ảnh của dòng họ: https://drive.google.com/drive/folders/11IFxIuXpdv_orbd0uLA-f0OTiXDuTezE (đã ghi trong `config.js`, mục `anhThuMuc`). Thư mục phải chia sẻ **Bất kỳ ai có đường liên kết → Người xem**.
+2. Đặt tên mỗi ảnh đúng **mã số (cột ID)** của người đó: `20.jpg`, `135.png`… Ghi thêm tên phía sau cũng được: `20 - Đỗ Thị Kim Thảo.jpg`.
+3. Danh sách ảnh được cập nhật vào file `anh.json` của trang **30 phút một lần** (tự động, nhờ GitHub Actions). Muốn hiện ngay: vào kho trên GitHub → tab **Actions** → *Cập nhật ảnh từ Google Drive* → **Run workflow**.
+4. Thay ảnh khác cho cùng một người: xoá ảnh cũ rồi tải ảnh mới cùng tên lên.
+
+Ô **Ảnh** trong bảng tính, nếu có ghi, được ưu tiên hơn ảnh trong thư mục.
+
+**Cách A — dán link từng ảnh trên Google Drive:**
 
 1. Trên Google Drive tạo một thư mục, ví dụ `Ảnh gia phả`, rồi tải ảnh lên.
 2. Bấm chuột phải vào **thư mục** → **Chia sẻ** → *Quyền truy cập chung* → **Bất kỳ ai có đường liên kết** → **Người xem**. Mọi ảnh trong thư mục được chia sẻ theo.
