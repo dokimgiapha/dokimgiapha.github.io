@@ -6,7 +6,7 @@ Trang cũng đọc được Google Trang tính (Google Sheets), xem mục *Cách
 
 ## 1. Tạo bảng tính
 
-Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (313 người, 10 đời, 4 chi, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://baodo1313-source.github.io/gia-pha/gia-pha-mau-10-doi.xlsx nếu chưa có:
+Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (313 người, 10 đời, 4 chi, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://baodo1313-source.github.io/gia-pha-mau-10-doi.xlsx nếu chưa có:
 
 - Trang tính **GiaPha** chứa dữ liệu mẫu: xoá đi rồi nhập dữ liệu dòng họ. Rê chuột vào ô tiêu đề để xem giải thích từng cột; cột Giới tính có danh sách chọn; ID trùng được tô đỏ, ID Cha/Mẹ không tồn tại được tô cam.
 - Trang tính **HuongDan** tóm tắt cách nhập.
@@ -71,8 +71,8 @@ và sửa `tenDongHo`, `moTa`. Xong.
 
 ## 5. Trang đã đưa lên mạng (GitHub Pages, miễn phí)
 
-- Địa chỉ trang: **https://baodo1313-source.github.io/gia-pha/**
-- Mã nguồn: kho công khai https://github.com/baodo1313-source/gia-pha (nhánh `main`, thư mục gốc). Ai cũng xem được mã nguồn, nên **không để dữ liệu thật trong kho** — dữ liệu thật nằm trong file Excel trên Google Drive.
+- Địa chỉ trang: **https://baodo1313-source.github.io/**
+- Mã nguồn: kho công khai https://github.com/baodo1313-source/baodo1313-source.github.io (nhánh `main`, thư mục gốc). Ai cũng xem được mã nguồn, nên **không để dữ liệu thật trong kho** — dữ liệu thật nằm trong file Google Sheets (hoặc Excel) trên Google Drive.
 - **Sửa dữ liệu** (thêm người, sửa năm sinh…): chỉ cần sửa file Excel trên Google Drive. Không phải đưa trang lên lại.
 - **Sửa trang** (`config.js`, giao diện…): sửa file trong thư mục trên máy, tăng số `?v=` trong `index.html` (nếu đổi file `css/` hoặc `js/`, để trình duyệt người xem lấy bản mới), rồi chạy trong thư mục đó:
 
