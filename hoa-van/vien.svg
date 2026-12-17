@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
-  <!-- Ô hoa văn viền vàng: trái tim cuộn đối xứng -->
-  <rect width="28" height="28" fill="#f8c61c"/>
-  <g fill="none" stroke="#e07c10" stroke-width="1.6" stroke-linecap="round">
-    <path d="M14 22c-5-3-9-7-9-11 0-3 3-5 5-3 2 1 2 4 0 4M14 22c5-3 9-7 9-11 0-3-3-5-5-3-2 1-2 4 0 4M14 22v-8"/>
-    <path d="M0 4c2 0 3 1 3 3M28 4c-2 0-3 1-3 3M14 2v3"/>
-  </g>
-  <circle cx="14" cy="12" r="1.6" fill="#e07c10"/>
-</svg>

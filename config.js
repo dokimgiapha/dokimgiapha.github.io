@@ -41,7 +41,6 @@ window.GIAPHA_CONFIG = {
 
   // Bỏ trống cả excelUrl và sheetUrl thì trang hiển thị dữ liệu mẫu.
 
-  // Mở sẵn cây đến đời thứ mấy khi mới vào trang (0 = mặc định 3 đời; 99 = mở toàn bộ).
-  // Người xem vẫn bấm "Mở hết" hoặc dấu + dưới mỗi người để mở thêm.
+  // Mở sẵn cây đến đời thứ mấy (0 = mở toàn bộ). Dòng họ đông người nên đặt 4–5.
   moRongDenDoi: 0,
 };
