@@ -6,7 +6,7 @@ Trang cũng đọc được Google Trang tính (Google Sheets), xem mục *Cách
 
 ## 1. Tạo bảng tính
 
-Dùng file Excel mẫu: `gia-pha-mau-10-doi.xlsx` (313 người, 10 đời, 4 chi, gốc là cụ tổ mẫu — tên hư cấu) hoặc file nhỏ `mau-nhap-lieu-gia-pha.xlsx` (30 người):
+Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (313 người, 10 đời, 4 chi, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://baodo1313-source.github.io/gia-pha/gia-pha-mau-10-doi.xlsx nếu chưa có:
 
 - Trang tính **GiaPha** chứa dữ liệu mẫu: xoá đi rồi nhập dữ liệu dòng họ. Rê chuột vào ô tiêu đề để xem giải thích từng cột; cột Giới tính có danh sách chọn; ID trùng được tô đỏ, ID Cha/Mẹ không tồn tại được tô cam.
 - Trang tính **HuongDan** tóm tắt cách nhập.
@@ -49,7 +49,7 @@ Trình duyệt không cho trang web tải thẳng file từ Google Drive, nên p
 3. **API và dịch vụ → Thông tin xác thực → Tạo thông tin xác thực → Khoá API** → sao chép khoá.
 4. Nên bấm vào khoá vừa tạo để **giới hạn**:
    - *Hạn chế API*: chỉ chọn **Google Drive API**.
-   - *Hạn chế ứng dụng*: **Trang web (HTTP referrer)**, thêm địa chỉ trang gia phả, ví dụ `https://giapha-ho-cua-ban.netlify.app/*` (và `http://localhost:8080/*` nếu muốn thử trên máy).
+   - *Hạn chế ứng dụng*: **Trang web (HTTP referrer)**, thêm địa chỉ trang gia phả, ví dụ `https://baodo1313-source.github.io/*` (và `http://localhost:8080/*` nếu muốn thử trên máy).
 
 API key nằm công khai trong mã trang, nhưng với các giới hạn trên nó chỉ đọc được những file *đã chia sẻ công khai*, và chỉ từ trang web của bạn. Không mất phí với lượng truy cập của một trang gia phả.
 
@@ -69,7 +69,23 @@ và sửa `tenDongHo`, `moTa`. Xong.
 
 **Cách 2 — Google Trang tính:** mở file trên Drive → **Tệp → Lưu dưới dạng Google Trang tính** → **Tệp → Chia sẻ → Xuất bản lên web** → trang tính `GiaPha`, định dạng **.csv** → sao chép link vào `sheetUrl` và để trống `excelUrl`. Cách này không cần API key, nhưng Google cập nhật bản xuất bản chậm khoảng 5 phút.
 
-## 5. Xem thử trên máy
+## 5. Trang đã đưa lên mạng (GitHub Pages, miễn phí)
+
+- Địa chỉ trang: **https://baodo1313-source.github.io/gia-pha/**
+- Mã nguồn: kho công khai https://github.com/baodo1313-source/gia-pha (nhánh `main`, thư mục gốc). Ai cũng xem được mã nguồn, nên **không để dữ liệu thật trong kho** — dữ liệu thật nằm trong file Excel trên Google Drive.
+- **Sửa dữ liệu** (thêm người, sửa năm sinh…): chỉ cần sửa file Excel trên Google Drive. Không phải đưa trang lên lại.
+- **Sửa trang** (`config.js`, giao diện…): sửa file trong thư mục trên máy, tăng số `?v=` trong `index.html` (nếu đổi file `css/` hoặc `js/`, để trình duyệt người xem lấy bản mới), rồi chạy trong thư mục đó:
+
+  ```
+  git add -A
+  git commit -m "Mô tả thay đổi"
+  git push
+  ```
+
+  Khoảng 1 phút sau trang trên mạng được cập nhật. Có thể sửa thẳng `config.js` trên trang github.com của kho (bấm vào file → biểu tượng bút chì → **Commit changes**) mà không cần máy tính có git.
+- Muốn đổi sang tên miền riêng (ví dụ `giaphahole.vn`): vào kho trên GitHub → **Settings → Pages → Custom domain**.
+
+## 6. Xem thử trên máy
 
 Mở thẳng `index.html` bằng trình duyệt là chạy được (riêng cách đặt file Excel cùng thư mục thì phải chạy máy chủ nhỏ):
 
@@ -79,11 +95,7 @@ python -m http.server 8080
 
 rồi mở http://localhost:8080
 
-## 6. Đưa lên mạng (miễn phí)
-
-Tải cả thư mục lên một trong các dịch vụ: **GitHub Pages**, **Netlify** (kéo thả thư mục vào app.netlify.com/drop) hoặc **Cloudflare Pages**. Các file cần đưa lên: `index.html`, `config.js`, `manifest.webmanifest`, `icon.svg`, thư mục `css/`, `js/`.
-
-Sau mỗi lần sửa code (không phải dữ liệu), tăng số `?v=` trong `index.html` để trình duyệt của người xem lấy bản mới.
+Dữ liệu mẫu được dựng sẵn trong `js/du-lieu-mau.js`; trang tự hiện dữ liệu này khi `config.js` chưa có `excelUrl` hoặc `sheetUrl`.
 
 ## Tính năng
 
@@ -93,6 +105,8 @@ Sau mỗi lần sửa code (không phải dữ liệu), tăng số `?v=` trong `
 - Ô **lọc theo chi**: chỉ xem cây, danh sách theo đời và ngày giỗ của một chi.
 - Trên điện thoại: thanh chuyển trang ở dưới đáy, bảng chi tiết mở toàn màn hình và đóng bằng nút Back; mặc định mở sẵn 3 đời đầu.
 - Có thể **thêm vào màn hình chính** (Chrome: menu ⋮ → *Thêm vào màn hình chính*; iPhone Safari: nút Chia sẻ → *Thêm vào MH chính*) để mở như một ứng dụng.
+- Phân biệt nam/nữ bằng hình người; con trai là cành, con gái là lá, vợ đứng cạnh chồng.
+- Bảng chi tiết có mục **Các đời trước**: toàn bộ tổ tiên từ thuỷ tổ (tổ mẫu) xuống tới người đang xem; dâu/rể thì hiện các đời trước bên chồng/vợ.
 - Tìm kiếm tên (gõ không dấu cũng được), bấm vào người để xem chi tiết, cha mẹ, vợ chồng, con, anh chị em.
 - Tab **Theo đời** và **Ngày giỗ** (xếp theo tháng âm lịch).
 - Link chia sẻ thẳng tới một người: `.../index.html#p=ID`.
