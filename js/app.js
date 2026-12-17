@@ -243,7 +243,8 @@
   let ANH_THEO_MA = {};
   function anhTheoMa(id) {
     const f = ANH_THEO_MA[id] || ANH_THEO_MA[String(id).trim().toUpperCase()] || ANH_THEO_MA[String(id).trim().toLowerCase()];
-    return f ? `https://lh3.googleusercontent.com/d/${f}=w400` : '';
+    if (!f) return '';
+    return /[./]/.test(f) ? f : `https://lh3.googleusercontent.com/d/${f}=w400`;  // "anh/20.jpg" hoặc ID file Drive
   }
   async function napAnh() {
     if (!(CFG.anhThuMuc || '').trim()) return;

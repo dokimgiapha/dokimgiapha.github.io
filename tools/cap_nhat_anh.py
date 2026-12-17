@@ -45,11 +45,16 @@ def doc_thu_muc(fid, seen=None):
 def main():
     fid = id_thu_muc()
     out = GOC / 'anh.json'
+    tep = doc_thu_muc(fid) if fid else []
     if not fid:
-        print('config.js chưa có anhThuMuc — bỏ qua.')
-        return
-    tep = doc_thu_muc(fid)
+        print('config.js chưa có anhThuMuc — chỉ đọc thư mục anh/.')
     bang = {}
+    # Ảnh để sẵn trong thư mục anh/ của trang (đặt tên theo mã số) — ưu tiên hơn ảnh trên Drive
+    for f in sorted((GOC / 'anh').glob('*')):
+        if f.suffix.lower() in DUOI_ANH and f.suffix.lower() != '.heic':
+            dau = re.match(r'[^\s_\-–.]+', f.stem.strip())
+            for k in {f.stem.strip(), dau.group(0) if dau else f.stem.strip()}:
+                bang.setdefault(k, 'anh/' + f.name)
     for file_id, ten in sorted(tep, key=lambda x: x[1]):
         goc, duoi = (ten.rsplit('.', 1) + [''])[:2]
         if '.' + duoi.lower() not in DUOI_ANH:
@@ -62,7 +67,7 @@ def main():
     cu = out.read_text(encoding='utf-8') if out.exists() else ''
     if moi != cu:
         out.write_text(moi, encoding='utf-8')
-        print(f'Đã cập nhật anh.json: {len(tep)} tệp, {len(bang)} mã số.')
+        print(f'Đã cập nhật anh.json: {len(tep)} tệp trên Drive, {len(bang)} mã số có ảnh.')
     else:
         print(f'Không có gì mới ({len(tep)} tệp).')
 
