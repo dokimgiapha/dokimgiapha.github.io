@@ -28,7 +28,7 @@ window.GIAPHA_CONFIG = {
   //     https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=0&single=true&output=csv
   //  2) Link chia sẻ thông thường (bảng tính phải để "Bất kỳ ai có đường liên kết đều xem được"):
   //     https://docs.google.com/spreadsheets/d/1AbC.../edit#gid=0
-  sheetUrl: "",
+  sheetUrl: "https://docs.google.com/spreadsheets/d/1U4r3v_2cYh65euSlkMAjm8AkjNqT8iGFeuZFqjV7-q4/edit?usp=sharing",
 
   // Tên trang tính (tab), chỉ dùng với dạng link số 2. Để "" sẽ lấy theo gid trong link.
   sheetName: "",
