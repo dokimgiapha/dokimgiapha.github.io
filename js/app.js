@@ -216,6 +216,19 @@
 
   // "1" → "Chi 1"; giữ nguyên các cách ghi khác ("Chi Trưởng", "Chi 2"…)
   const tenChi = (v) => (/^\d+$/.test(v) ? 'Chi ' + v : v);
+  // Thứ tự chi: theo thiên can (Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý),
+  // rồi Trưởng/Thứ, rồi theo số (Chi 1, Chi 2…), cuối cùng theo ABC
+  const THIEN_CAN = ['giap', 'at', 'binh', 'dinh', 'mau', 'ky', 'canh', 'tan', 'nham', 'quy'];
+  function hangChi(c) {
+    const w = boDau(c).toLowerCase().replace(/^chi\s+/, '').trim();
+    const i = THIEN_CAN.indexOf(w.split(/\s+/)[0]);
+    if (i >= 0) return i;
+    if (/^truong/.test(w)) return 20;
+    if (/^thu\b/.test(w)) return 21;
+    if (/^\d+/.test(w)) return 30 + parseInt(w, 10);
+    return 1e6;
+  }
+  const sapChi = (a, b) => (hangChi(a) - hangChi(b)) || a.localeCompare(b, 'vi', { numeric: true });
   // Mẹ hoặc cha để mô tả "con ông/bà …"
   function moTaCon(p) {
     const ch = p.cha ? nguoi_(p.cha) : null, me = p.me ? nguoi_(p.me) : null;
@@ -995,8 +1008,7 @@
     lanDauVe = false;
     const ds = [...DL.nguoi.values()];
     // Danh sách chi cho ô lọc
-    const cacChi = [...new Set(ds.map((p) => p.chi).filter(Boolean))]
-      .sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+    const cacChi = [...new Set(ds.map((p) => p.chi).filter(Boolean))].sort(sapChi);
     locChi.hidden = !cacChi.length;
     locChi.innerHTML = '<option value="">Tất cả chi</option>' + cacChi.map((c) => `<option>${esc(c)}</option>`).join('');
     if (!cacChi.includes(chiLoc)) chiLoc = '';

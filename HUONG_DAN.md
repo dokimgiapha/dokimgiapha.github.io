@@ -6,7 +6,7 @@ Trang cũng đọc được Google Trang tính (Google Sheets), xem mục *Cách
 
 ## 1. Tạo bảng tính
 
-Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (313 người, 10 đời, 4 chi, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://dokimgiapha.github.io/gia-pha-mau-10-doi.xlsx nếu chưa có:
+Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 313 người, 10 đời, 4 chi Giáp – Ất – Bính – Đinh, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://dokimgiapha.github.io/gia-pha-mau-10-doi.xlsx nếu chưa có:
 
 - Trang tính **GiaPha** chứa dữ liệu mẫu: xoá đi rồi nhập dữ liệu dòng họ. Rê chuột vào ô tiêu đề để xem giải thích từng cột; cột Giới tính có danh sách chọn; ID trùng được tô đỏ, ID Cha/Mẹ không tồn tại được tô cam.
 - Trang tính **HuongDan** tóm tắt cách nhập.
@@ -19,7 +19,7 @@ Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (313 người, 10 đời, 4 chi
 | Tên khác | | Tên tự, tên hiệu, tên thường gọi |
 | Giới tính | | `Nam` / `Nữ` |
 | Đời | | Đời thứ mấy. Để trống thì tự tính theo cha mẹ. |
-| Chi | | `Chi 1`, `Chi 2`… (ghi `1` cũng được). Chỉ cần ghi cho người đứng đầu chi, con cháu tự thuộc chi của cha/mẹ. |
+| Chi | | `Chi Giáp`, `Chi Ất`, `Chi Bính`, `Chi Đinh`… (hoặc `Chi 1`, `Chi 2`; ghi `1` cũng được). Chỉ cần ghi cho người đứng đầu chi, con cháu tự thuộc chi của cha/mẹ. Ô lọc chi xếp theo thứ tự thiên can: Giáp, Ất, Bính, Đinh, Mậu, Kỷ, Canh, Tân, Nhâm, Quý; sau đó đến Chi Trưởng, Chi Thứ, chi đánh số. |
 | ID Cha, ID Mẹ | | ID của cha, mẹ (để trống nếu không rõ / là dâu, rể) |
 | ID Vợ/Chồng | | ID vợ/chồng. Nhiều vợ ghi `8;9`. Chỉ cần ghi ở một phía. |
 | Thứ tự con | | 1, 2, 3… để sắp xếp anh chị em (mặc định theo năm sinh) |
