@@ -287,34 +287,55 @@
     }
     nguoi.forEach(layChi);
 
-    // Trưởng họ từng đời: con trai đẻ lớn nhất theo dòng trưởng; cụ nào không có con trai được ghi thì sang người em kế.
-    // Ghi "Trưởng họ" ở đầu cột Ghi chú của ai thì đời đó lấy người ấy, các đời sau tính tiếp từ người ấy.
-    const chiDinh = new Map();
-    for (const p of nguoi.values()) if (p.laNut && /^trưởng họ(?!\p{L})/iu.test(p.ghiChu.normalize('NFC').trim()) && !chiDinh.has(p.doi)) chiDinh.set(p.doi, p);
+    // Trưởng họ, trưởng chi từng đời: con trai đẻ lớn nhất theo dòng trưởng; cụ nào không có con trai được ghi thì
+    // sang người em kế. Ghi "Trưởng họ" / "Trưởng chi" ở đầu cột Ghi chú của ai thì đời đó lấy người ấy, các đời sau tính tiếp.
+    const ghiTruong = (p, loai) => p.laNut && new RegExp(`^trưởng ${loai}(?!\\p{L})`, 'iu').test(p.ghiChu.normalize('NFC').trim());
     const conTrai = (p) => {
       const ds = (conCay.get(p.id) || []).map((c) => nguoi.get(c)).filter((c) => c.gioi === 'nam');
       const de = ds.filter((c) => !c.conNuoi);
       return de.length ? de : ds;
     };
-    let truong = goc.length ? nguoi.get(goc[0]) : null;
-    const daQua = new Set(), dongTruong = [];
-    while (truong && !daQua.has(truong)) {
-      daQua.add(truong);
-      if (truong.gioi === 'nam') { truong.truongHo = 'doi'; dongTruong.push(truong); }
-      // Không có con trai thì ngược lên, lấy cháu trai gần nhất ở đời kế (con của em, rồi con của em họ…)
-      let ds = conTrai(truong);
-      const doiSau = (q) => (q.doi >= truong.doi ? conTrai(q) : conTrai(q).flatMap(doiSau));
-      for (let c = chaCay.get(truong.id); !ds.length && c && chaCay.has(c); c = chaCay.get(c)) ds = doiSau(nguoi.get(c));
-      truong = chiDinh.get(truong.doi + 1) || ds.find((c) => conTrai(c).length) || ds[0];
+    function tinhDongTruong(dau, duocChiDinh) {
+      const chiDinh = new Map();
+      for (const p of nguoi.values()) if (duocChiDinh(p) && !chiDinh.has(p.doi)) chiDinh.set(p.doi, p);
+      const dong = new Set();
+      for (let q = dau && (chiDinh.get(dau.doi) || dau); q && !dong.has(q);) {
+        dong.add(q);
+        // Không có con trai thì ngược lên, lấy cháu trai gần nhất ở đời kế (con của em, rồi con của em họ…)
+        let ds = conTrai(q);
+        const doiSau = (x) => (x.doi >= q.doi ? conTrai(x) : conTrai(x).flatMap(doiSau));
+        for (let c = chaCay.get(q.id); !ds.length && c && chaCay.has(c); c = chaCay.get(c)) ds = doiSau(nguoi.get(c));
+        q = chiDinh.get(q.doi + 1) || ds.find((c) => conTrai(c).length) || ds[0];
+      }
+      return [...dong].filter((p) => p.gioi === 'nam');
+    }
+    // Đánh dấu p.truong ("ho doi", "chi nay"…) và trả về người đang giữ vai: người kế ngay sau cụ cuối cùng đã mất
+    // (có ngày giỗ hoặc năm mất). Các đời trên cụ ấy coi như đã mất. Chưa cụ nào có ngày giỗ thì chưa xác định.
+    function danhDau(dong, loai) {
+      const cuoi = dong.map(daMat).lastIndexOf(true);
+      const nay = cuoi >= 0 ? dong[cuoi + 1] || null : null;
+      dong.forEach((p, i) => {
+        if (!p.truong) p.truong = `${loai} ${!nay || i <= cuoi ? 'doi' : i === cuoi + 1 ? 'nay' : 'sau'}`;
+      });
+      return nay;
+    }
+    const truongNay = danhDau(tinhDongTruong(goc.length ? nguoi.get(goc[0]) : null, (p) => ghiTruong(p, 'họ')), 'ho');
+    // Mỗi chi: bắt đầu từ người con trai đẻ đứng đầu chi. Người đã là trưởng họ thì chỉ mang nhãn Trưởng họ.
+    const dauChi = new Map();
+    for (const p of nguoi.values()) {
+      if (!p.laNut || p.gioi !== 'nam' || !p.chi) continue;
+      const ch = chaCay.get(p.id);
+      if (ch && nguoi.get(ch).chi === p.chi) continue;
+      const cu = dauChi.get(p.chi);
+      if (!cu || p.doi < cu.doi || (p.doi === cu.doi && ((p.conNuoi - cu.conNuoi) || sapCon(p.id, cu.id)) < 0)) dauChi.set(p.chi, p);
+    }
+    const truongChiNay = new Map();
+    for (const [c, p] of dauChi) {
+      const nay = danhDau(tinhDongTruong(p, (x) => x.chi === c && (ghiTruong(x, 'chi') || ghiTruong(x, 'họ'))), 'chi');
+      if (nay && nay !== truongNay) truongChiNay.set(c, nay);
     }
 
-    // Trưởng họ hiện nay: người kế ngay sau cụ trưởng họ cuối cùng đã mất (có ngày giỗ hoặc năm mất).
-    // Các đời trên cụ ấy coi như đã mất dù chưa ghi ngày giỗ. Chưa cụ nào có ngày giỗ thì chưa xác định.
-    const cuoi = dongTruong.map(daMat).lastIndexOf(true);
-    const truongNay = cuoi >= 0 ? dongTruong[cuoi + 1] || null : null;
-    if (truongNay) dongTruong.slice(cuoi + 1).forEach((p, i) => { p.truongHo = i ? 'sau' : 'nay'; });
-
-    return { nguoi, goc, chaCay, conCay, canhBao, truongNay };
+    return { nguoi, goc, chaCay, conCay, canhBao, truongNay, truongChiNay };
   }
 
   // "1" → "Chi 1"; giữ nguyên các cách ghi khác ("Chi Trưởng", "Chi 2"…)
@@ -431,14 +452,15 @@
     return t ? `Con ${k.gioi === 'nam' ? 'ông' : 'bà'} ${t.split(/\s+/).pop()}` : `Con ${vaiVoChong(k, chaMe).toLowerCase()}`;
   }
 
-  const NHAN_TRUONG = { doi: 'Trưởng họ', nay: 'Trưởng họ hiện nay', sau: 'Dòng trưởng' };
-  const tagTruong = (p) => (p.truongHo ? `<span class="tag-truong ${p.truongHo}">${NHAN_TRUONG[p.truongHo]}</span>` : '');
+  const NHAN_TRUONG = { 'ho doi': 'Trưởng họ', 'ho nay': 'Trưởng họ hiện nay', 'ho sau': 'Dòng trưởng',
+    'chi doi': 'Trưởng chi', 'chi nay': 'Trưởng chi hiện nay', 'chi sau': 'Dòng trưởng chi' };
+  const tagTruong = (p) => (p.truong ? `<span class="tag-truong ${p.truong}">${NHAN_TRUONG[p.truong]}</span>` : '');
   const CHU_THICH = `<div class="chu-thich" aria-label="Chú thích">
     <span class="ct-nguoi nam">${KH_NAM}Nam</span><span class="ct-nguoi nu">${KH_NU}Nữ</span>
     <span><i class="vach-canh"></i>Con trai — cành</span>
     <span class="ct-la"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5C4.5 11 10 5 20 4c-.6 10-6.5 15.5-15.5 15.5z"/><path d="M4.5 19.5L13 11"/></svg>Con gái — lá</span>
     <span><i class="vach-nuoi"></i>Con nuôi</span>
-    <span>${tagTruong({ truongHo: 'doi' })}Theo từng đời</span>
+    <span>${tagTruong({ truong: 'ho doi' })}${tagTruong({ truong: 'chi doi' })}Theo từng đời</span>
     <span>${KH_VC}Vợ đứng cạnh chồng</span><span><i class="cham mat"></i>Đã mất</span>
   </div>`;
 
@@ -447,11 +469,11 @@
   let lanDauVe = true;
 
   function theHtml(p, phu, nhan, chuNha) {
-    return `<div class="the ${p.gioi} ${phu ? 'phu' : ''} ${p.conNuoi && !phu ? 'the-nuoi' : ''} ${p.truongHo && !phu ? 'la-truong ' + p.truongHo : ''} ${p.laNut ? '' : 'ngoai'} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
+    return `<div class="the ${p.gioi} ${phu ? 'phu' : ''} ${p.conNuoi && !phu ? 'the-nuoi' : ''} ${p.truong && !phu ? 'la-truong ' + p.truong : ''} ${p.laNut ? '' : 'ngoai'} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(p.id)}" title="${esc(p.hoTen)}">
       ${anhHtml(p)}
       <div class="ten">${chuNha && !tenRieng(p, chuNha) ? tenVcHtml(p, chuNha) : esc(tenGoi(p))}</div>
       <div class="nam-song">${esc(namSong(p))}</div>
-      ${p.truongHo && !phu ? `<div class="nhan nhan-truong ${p.truongHo}">${NHAN_TRUONG[p.truongHo]}</div>` : ''}
+      ${p.truong && !phu ? `<div class="nhan nhan-truong ${p.truong}">${NHAN_TRUONG[p.truong]}</div>` : ''}
       ${p.conNuoi && !phu ? '<div class="nhan nhan-nuoi">Con nuôi</div>' : ''}
       ${nhan ? `<div class="nhan">${esc(nhan)}</div>` : ''}
     </div>`;
@@ -582,7 +604,7 @@
       </div>`).join('');
     return `<div class="nhanh-dong ${p.conNuoi ? 'nuoi' : ''}">
       <div class="cap-dong ${vcs.length ? 'co-vc' : ''}">
-      <div class="hang ${p.gioi} ${p.truongHo ? 'la-truong ' + p.truongHo : ''} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(id)}">
+      <div class="hang ${p.gioi} ${p.truong ? 'la-truong ' + p.truong : ''} ${daMat(p) ? 'da-mat' : ''}" data-id="${esc(id)}">
         ${con.length
           ? `<button class="mo-dong ${dong ? '' : 'mo'}" data-mo="${esc(id)}" aria-label="${dong ? 'Mở' : 'Thu gọn'} các con">${MUI_TEN}</button>`
           : '<span class="mo-dong trong"></span>'}
@@ -865,7 +887,7 @@
       <div class="ct-dau ${p.gioi}">
         ${anhHtml(p)}
         <h2>${esc(p.hoTen)}</h2>
-        <div class="phu">${tenGioi(p) ? tenGioi(p) + ' · ' : ''}Đời thứ ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${nguon}${p.truongHo ? ' · ' + tagTruong(p) : ''}${p.conNuoi ? ' · <span class="tag-nuoi">Con nuôi</span>' : ''}${p.tenKhac ? ' · ' + esc(p.tenKhac) : ''}</div>
+        <div class="phu">${tenGioi(p) ? tenGioi(p) + ' · ' : ''}Đời thứ ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${nguon}${p.truong ? ' · ' + tagTruong(p) : ''}${p.conNuoi ? ' · <span class="tag-nuoi">Con nuôi</span>' : ''}${p.tenKhac ? ' · ' + esc(p.tenKhac) : ''}</div>
       </div>
       <div class="ct-than">
         <dl>
@@ -929,7 +951,7 @@
   // Một thẻ cho cả gia đình: người trong họ ở trên, vợ/chồng ở dưới
   function dongNguoiHtml(p, vc) {
     const phu = [p.chi, namSong(p), hoaDau(moTaCon(p)) || moTaDauRe(p)].filter(Boolean).join(' · ');
-    return `<div class="dong-nguoi ${p.gioi} ${p.truongHo ? 'la-truong ' + p.truongHo : ''}">
+    return `<div class="dong-nguoi ${p.gioi} ${p.truong ? 'la-truong ' + p.truong : ''}">
       <div class="dn-chinh" data-xem="${esc(p.id)}">${anhHtml(p)}<div><b>${esc(p.hoTen)}${tagTruong(p)}</b><small>${esc(phu)}</small></div></div>
       ${vc.map((v) => `<div class="dn-vc ${v.gioi}" data-xem="${esc(v.id)}">${anhHtml(v)}<div><small>${vaiVoChong(v, p)}:</small> ${
         tenRieng(v, p) ? `<b>${esc(tenRieng(v, p))}</b>` : tenVcHtml(v, p)}${namSong(v) ? ` <small>· ${esc(namSong(v))}</small>` : ''}</div></div>`).join('')}
@@ -1189,10 +1211,12 @@
     $('#thongKe').innerHTML = [
       [ds.length, 'thành viên'], [soDoi, 'đời'], ...(soChi ? [[soChi, 'chi']] : []), [trongHo, 'người trong họ'], [ds.filter((p) => !daMat(p)).length, 'đang sống'],
     ].map(([n, t]) => `<div class="o"><b>${n}</b><span>${t}</span></div>`).join('');
-    const tn = DL.truongNay, oTruong = $('#truongNay');
-    oTruong.hidden = !tn;
-    oTruong.innerHTML = tn ? `Trưởng họ hiện nay: <b>${esc(tn.hoTen)}</b> · đời ${tn.doi}` : '';
-    oTruong.onclick = () => tn && moChiTiet(tn.id);
+    const nay = [...(DL.truongNay ? [['Trưởng họ hiện nay', DL.truongNay]] : []),
+      ...[...DL.truongChiNay].sort((a, b) => sapChi(a[0], b[0])).map(([c, p]) => [`Trưởng ${c.replace(/^Chi/, 'chi')}`, p])];
+    const oTruong = $('#truongNay');
+    oTruong.hidden = !nay.length;
+    oTruong.innerHTML = nay.map(([t, p]) => `<button type="button" data-xem="${esc(p.id)}">${esc(t)}: <b>${esc(p.hoTen)}</b> · đời ${p.doi}</button>`).join('');
+    oTruong.onclick = (e) => { const x = e.target.closest('[data-xem]'); if (x) moChiTiet(x.dataset.xem); };
     veCay(); veTheoDoi(); veNgayGio();
     const cb = $('#canhBao');
     cb.hidden = !DL.canhBao.length;

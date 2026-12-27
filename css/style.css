@@ -865,13 +865,33 @@ table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; borde
 .the.la-truong, .hang.la-truong, .dong-nguoi.la-truong { box-shadow: 0 0 0 2px var(--vang); }
 .tag-truong.nay, .the .nhan.nhan-truong.nay { background: var(--do); color: #ffe9a3; }
 .tag-truong.sau, .the .nhan.nhan-truong.sau { background: #fff6d8; color: var(--chu-phu); box-shadow: inset 0 0 0 1px var(--vang); }
-.la-truong.nay { box-shadow: 0 0 0 3px var(--vang); }
-.la-truong.sau { box-shadow: none; }
+.the.la-truong.nay, .hang.la-truong.nay, .dong-nguoi.la-truong.nay { box-shadow: 0 0 0 3px var(--vang); }
+.hang.la-truong.sau, .dong-nguoi.la-truong.sau { box-shadow: none; }
 .the.la-truong.sau { box-shadow: var(--bong); }
 .ct-dau .tag-truong.nay { box-shadow: 0 0 0 1px #ffe9a3; }
-#truongNay {
-  display: block; margin: 4px 0 0; padding: 0; border: 0; background: none;
+#truongNay { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; }
+#truongNay[hidden] { display: none; }
+#truongNay button {
+  padding: 0; border: 0; background: none;
   font: inherit; font-size: .85rem; color: #ffe9a3; text-align: left; cursor: pointer;
 }
-#truongNay[hidden] { display: none; }
-#truongNay:hover b { text-decoration: underline; }
+#truongNay button:hover b { text-decoration: underline; }
+
+/* Trưởng chi: cùng kiểu với trưởng họ, màu xanh ngọc */
+.tag-truong.chi, .the .nhan.nhan-truong.chi { background: #bfe3dd; color: #0f4a45; }
+.tag-truong.chi.nay, .the .nhan.nhan-truong.chi.nay { background: #14655e; color: #fff; }
+.tag-truong.chi.sau, .the .nhan.nhan-truong.chi.sau { background: #eef8f6; color: var(--chu-phu); box-shadow: inset 0 0 0 1px #5ba79e; }
+.the.la-truong.chi, .hang.la-truong.chi, .dong-nguoi.la-truong.chi { box-shadow: 0 0 0 1.5px #5ba79e; }
+.the.la-truong.chi.nay, .hang.la-truong.chi.nay, .dong-nguoi.la-truong.chi.nay { box-shadow: 0 0 0 3px #5ba79e; }
+.hang.la-truong.chi.sau, .dong-nguoi.la-truong.chi.sau { box-shadow: none; }
+.the.la-truong.chi.sau { box-shadow: var(--bong); }
+@media (min-width: 700px) {
+  .dau-trang { flex-wrap: nowrap; }
+  .dau-trang > div:first-child { flex: 1; min-width: 0; }
+}
+@media (max-width: 699px) {   /* điện thoại: một dòng, vuốt ngang */
+  .dau-trang > div:first-child { min-width: 0; max-width: 100%; }
+  #truongNay { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #truongNay::-webkit-scrollbar { display: none; }
+  #truongNay button { flex: none; white-space: nowrap; }
+}
