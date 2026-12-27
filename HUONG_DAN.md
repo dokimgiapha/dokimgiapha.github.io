@@ -16,14 +16,15 @@ Dữ liệu nhập ở Google Sheets, file có các trang tính **Hướng dẫn
 | Con nuôi | Chọn `Có` hoặc `Con thừa tự`. *Con của* ghi cha nuôi. |
 | Sửa | Sửa thẳng vào ô; không đổi **Mã** của người đã nhập (con cháu và ảnh gắn theo mã). |
 | Xoá | Xoá nội dung từ *Họ tên* trở đi, giữ lại mã. |
-| Hết dòng trống | Chèn dòng giữa khối, sao chép một dòng trống xuống, ghi mã kế tiếp chưa dùng. |
+| Sót người | Ghi vào dòng trống cuối khối (thứ tự dòng không quan trọng). Đừng cắt/dán đẩy người đã nhập xuống dòng khác, vì họ sẽ bị đổi sang mã khác. |
+| Hết dòng trống | Khi còn 1 dòng trống: chọn **cả dòng** đó (bấm số dòng ở lề trái), chèn 1 dòng bên dưới, dán cả dòng vào, sửa mã thành số kế tiếp chưa dùng. |
 | Người đã mất, không rõ năm | Ghi `không rõ` ở *Năm mất* để trang không tính là đang sống. |
 
 - Thứ tự dòng trong khối không quan trọng, trang tự sắp theo cha và *Con thứ*.
 - Mã gồm chữ của chi (G Giáp, A Ất, B Bính, D Đinh, T Tổ), đời, và hai số thứ tự: `G301` là chi Giáp, đời 3, số 01. Ảnh đặt tên theo mã: `G301.jpg`.
 - Cột **Kiểm tra** hiện `✓ Đủ`, hoặc `⚠` kèm lời nhắc.
 - Không đổi tên trang tính, tên ô tiêu đề; không ẩn dòng hay dùng bộ lọc. Thêm chi mới: thêm trang cùng cấu trúc và ghi tên trang vào `cacTrangTinh` trong `config.js`.
-- Người quản trị tạo lại file từ bảng kiểu cũ bằng `python tools/tao_file_nhap_lieu.py <file cũ> <file mới>`. File chứa dữ liệu thật (`nhap-lieu-*.xlsx`) không đưa lên kho công khai.
+- Người quản trị dựng lại file (thêm dòng trống, sửa công thức) mà giữ nguyên dữ liệu và mã: tải Google Sheet về .xlsx rồi chạy `python tools/tao_file_nhap_lieu.py <file đang dùng> <file mới>`. File chứa dữ liệu thật (`nhap-lieu-*.xlsx`) không đưa lên kho công khai.
 
 ### Kiểu cũ: một trang, liên kết bằng ID
 

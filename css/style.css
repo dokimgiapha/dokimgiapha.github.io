@@ -378,7 +378,6 @@ main { flex: 1; position: relative; min-height: 0; }
 .danh-sach h2 small { font-family: var(--font); color: var(--chu-phu); font-weight: 400; font-size: .85rem; }
 .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
 .dong-nguoi {
-  display: flex; gap: 10px; align-items: center;
   background: #fff;
   border: 1px solid var(--vien);
   border-left: 4px solid var(--chu-phu);
@@ -396,7 +395,16 @@ main { flex: 1; position: relative; min-height: 0; }
 }
 .dong-nguoi.nam .anh { background-color: var(--nam); }
 .dong-nguoi.nu .anh { background-color: var(--nu); }
-.dong-nguoi b { display: block; font-size: .9rem; }
+.dn-chinh, .dn-vc { display: flex; gap: 10px; align-items: center; }
+.dn-chinh small { display: block; }
+.dn-vc { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--vien); font-size: .85rem; }
+.dong-nguoi .dn-vc .anh { width: 26px; height: 26px; margin: 0 5px; }
+.dong-nguoi .dn-vc.nam .anh { background-color: var(--nam); }
+.dong-nguoi .dn-vc.nu .anh { background-color: var(--nu); }
+.dn-vc i { color: var(--chu-phu); }
+.dn-chinh:hover b, .dn-vc:hover b, .dn-vc:hover i { text-decoration: underline; }
+.dn-vc b { font-weight: 600; }
+.dn-chinh b { display: block; font-size: .95rem; }
 .dong-nguoi small { color: var(--chu-phu); font-size: .78rem; }
 
 table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: var(--bong); }

@@ -877,9 +877,29 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { dongChiTiet(); anKetQua(); } });
 
   /* ======================= Xem theo đời / ngày giỗ ======================= */
-  function dongNguoiHtml(p, phu) {
-    return `<div class="dong-nguoi ${p.gioi}" data-xem="${esc(p.id)}">
-      ${anhHtml(p)}<div><b>${esc(p.hoTen)}</b><small>${esc(phu)}</small></div></div>`;
+  const hoaDau = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  // Tên vợ/chồng để ghi sau nhãn "Vợ:". Ghi tạm "Vợ", "Vợ 1", "Vợ cụ Thân", "Vợ Thắng" (chồng tên Thắng)
+  // là chưa biết tên → trả về ''; "Vợ Lan" → "Lan"
+  function tenRieng(v, chuNha) {
+    const m = v.hoTen.normalize('NFC').trim().match(/^(?:vợ|chồng)(?!\p{L})\s*(.*)$/iu);
+    if (!m) return v.hoTen;
+    const con = m[1], chu = timKhong(chuNha.hoTen);
+    if (/^(cụ|ông|bà)(?!\p{L})/iu.test(con) || !/^\p{L}/u.test(con)) return '';
+    return chu === timKhong(con) || chu.endsWith(' ' + timKhong(con)) ? '' : con;
+  }
+  // Dâu, rể: "Vợ ông Thân", "Chồng bà Hoa"
+  function moTaDauRe(p) {
+    const v = p.laNut ? null : dsVoChong(p)[0];
+    return v ? (p.gioi === 'nam' ? `Chồng bà ${v.hoTen}` : `Vợ ông ${v.hoTen}`) : '';
+  }
+  // Một thẻ cho cả gia đình: người trong họ ở trên, vợ/chồng ở dưới
+  function dongNguoiHtml(p, vc) {
+    const phu = [p.chi, namSong(p), hoaDau(moTaCon(p)) || moTaDauRe(p)].filter(Boolean).join(' · ');
+    return `<div class="dong-nguoi ${p.gioi}">
+      <div class="dn-chinh" data-xem="${esc(p.id)}">${anhHtml(p)}<div><b>${esc(p.hoTen)}</b><small>${esc(phu)}</small></div></div>
+      ${vc.map((v) => `<div class="dn-vc ${v.gioi}" data-xem="${esc(v.id)}">${anhHtml(v)}<div><small>${vaiVoChong(v, p)}:</small> ${
+        tenRieng(v, p) ? `<b>${esc(tenRieng(v, p))}</b>` : '<i>chưa rõ tên</i>'}${namSong(v) ? ` <small>· ${esc(namSong(v))}</small>` : ''}</div></div>`).join('')}
+    </div>`;
   }
   function veTheoDoi() {
     const nhom = new Map();
@@ -891,11 +911,13 @@
     const ds = [...nhom.keys()].sort((a, b) => a - b);
     $('#view-doi').innerHTML = '<div class="danh-sach">' + ds.map((d) => {
       const ng = nhom.get(d).sort((a, b) => (b.laNut - a.laNut) || (a.stt - b.stt));
+      const daGhep = new Set();
       return `<h2>Đời thứ ${d} <small>· ${ng.length} người</small></h2><div class="luoi">` +
         ng.map((p) => {
-          const vc = dsVoChong(p).map((v) => `${p.gioi === 'nu' ? 'chồng' : 'vợ'} ${v.hoTen}`).join(', ');
-          const phu = [p.chi, namSong(p), moTaCon(p) || (!p.laNut ? (p.gioi === 'nu' ? 'con dâu' : 'con rể') : ''), vc].filter(Boolean).join(' · ');
-          return dongNguoiHtml(p, phu);
+          if (daGhep.has(p)) return '';                 // đã nằm trong thẻ của chồng/vợ
+          const vc = p.laNut ? dsVoChong(p).filter((v) => v.laNut || (ng.includes(v) && !daGhep.has(v))) : [];
+          vc.forEach((v) => { if (!v.laNut) daGhep.add(v); });
+          return dongNguoiHtml(p, vc);
         }).join('') + '</div>';
     }).join('') + '</div>';
   }
@@ -955,7 +977,7 @@
     chon = 0;
     ketQua.innerHTML = dsKetQua.length ? dsKetQua.map((p, i) => {
       return `<li data-i="${i}" class="${i === 0 ? 'chon' : ''}">${esc(p.hoTen)}
-        <small>Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${p.namSinh ? ' · sinh ' + esc(p.namSinh) : ''}${moTaCon(p) ? ' · ' + esc(moTaCon(p)) : ''}</small></li>`;
+        <small>Đời ${p.doi}${p.chi ? ' · ' + esc(p.chi) : ''}${p.namSinh ? ' · sinh ' + esc(p.namSinh) : ''}${moTaCon(p) || moTaDauRe(p) ? ' · ' + esc(moTaCon(p) || moTaDauRe(p)) : ''}</small></li>`;
     }).join('') : '<li><small>Không tìm thấy</small></li>';
     ketQua.hidden = false;
   }
