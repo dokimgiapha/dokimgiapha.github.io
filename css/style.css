@@ -402,6 +402,7 @@ main { flex: 1; position: relative; min-height: 0; }
 .dong-nguoi .dn-vc.nam .anh { background-color: var(--nam); }
 .dong-nguoi .dn-vc.nu .anh { background-color: var(--nu); }
 .dn-vc i { color: var(--chu-phu); }
+.chua-ro { color: var(--chu-phu); font-weight: 400; }
 .dn-chinh:hover b, .dn-vc:hover b, .dn-vc:hover i { text-decoration: underline; }
 .dn-vc b { font-weight: 600; }
 .dn-chinh b { display: block; font-size: .95rem; }
