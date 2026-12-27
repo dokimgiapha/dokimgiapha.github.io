@@ -4,7 +4,30 @@ Trang web tĩnh (chỉ HTML/CSS/JS, không cần máy chủ riêng). Dữ liệu
 
 Trang cũng đọc được Google Trang tính (Google Sheets), xem mục *Cách 2* ở cuối.
 
-## 1. Tạo bảng tính
+## 1. Nhập liệu: mỗi chi một trang, mỗi đời một khối
+
+Dữ liệu nhập ở Google Sheets, file có các trang tính **Hướng dẫn** (mục lục, đếm số người, số dòng cần sửa), **Tổ**, **Chi Giáp**, **Chi Ất**, **Chi Bính**, **Chi Đinh**. Trong trang của mỗi chi, mỗi đời là một khối có dải tiêu đề màu, kèm các dòng trống **đã in sẵn mã**.
+
+| Việc | Cách làm |
+|---|---|
+| Thêm con | Tới khối đúng đời, gõ tên vào dòng trống, chọn *Giới tính*, chọn cha ở cột **Con của** (danh sách chỉ gồm người đời trên cùng chi), ghi *Con thứ*. |
+| Thêm vợ/chồng | Gõ tên vào dòng trống cùng khối đời, chọn người trong họ ở cột **Vợ/chồng của**, để trống *Con của*. |
+| Ghi mẹ | Không cần. Chỉ khi cha có từ 2 vợ mới chọn **Con của bà**. |
+| Con nuôi | Chọn `Có` hoặc `Con thừa tự`. *Con của* ghi cha nuôi. |
+| Sửa | Sửa thẳng vào ô; không đổi **Mã** của người đã nhập (con cháu và ảnh gắn theo mã). |
+| Xoá | Xoá nội dung từ *Họ tên* trở đi, giữ lại mã. |
+| Hết dòng trống | Chèn dòng giữa khối, sao chép một dòng trống xuống, ghi mã kế tiếp chưa dùng. |
+| Người đã mất, không rõ năm | Ghi `không rõ` ở *Năm mất* để trang không tính là đang sống. |
+
+- Thứ tự dòng trong khối không quan trọng, trang tự sắp theo cha và *Con thứ*.
+- Mã gồm chữ của chi (G Giáp, A Ất, B Bính, D Đinh, T Tổ), đời, và hai số thứ tự: `G301` là chi Giáp, đời 3, số 01. Ảnh đặt tên theo mã: `G301.jpg`.
+- Cột **Kiểm tra** hiện `✓ Đủ`, hoặc `⚠` kèm lời nhắc.
+- Không đổi tên trang tính, tên ô tiêu đề; không ẩn dòng hay dùng bộ lọc. Thêm chi mới: thêm trang cùng cấu trúc và ghi tên trang vào `cacTrangTinh` trong `config.js`.
+- Người quản trị tạo lại file từ bảng kiểu cũ bằng `python tools/tao_file_nhap_lieu.py <file cũ> <file mới>`. File chứa dữ liệu thật (`nhap-lieu-*.xlsx`) không đưa lên kho công khai.
+
+### Kiểu cũ: một trang, liên kết bằng ID
+
+Trang vẫn đọc được bảng một trang kiểu cũ như sau.
 
 Dùng file Excel mẫu `gia-pha-mau-10-doi.xlsx` (họ Đỗ Kim, 321 người, có 3 trường hợp con nuôi, 10 đời, 4 chi Giáp – Ất – Bính – Đinh, gốc là cụ tổ mẫu — tên hư cấu). Tải về từ https://dokimgiapha.github.io/gia-pha-mau-10-doi.xlsx nếu chưa có:
 

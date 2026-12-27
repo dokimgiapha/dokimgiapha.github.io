@@ -56,6 +56,8 @@
     ngheNghiep: ['nghenghiep', 'nghenghiepchucvu', 'chucvu', 'hocvi', 'congviec'],
     ghiChu: ['ghichu', 'tieusu', 'note', 'notes'],
     anh: ['anh', 'hinh', 'hinhanh', 'photo', 'linkanh', 'anhdaidien'],
+    conCua: ['concua', 'conong', 'conongba'],          // file nhập liệu theo chi: "G301 · Vạc"
+    conBa: ['concuaba', 'conba'],
     conNuoi: ['connuoi', 'nuoi', 'quanhevoichame', 'quanhe', 'loaicon', 'condeconnuoi'],
   };
 
@@ -92,14 +94,79 @@
   /* ======================= Mô hình dữ liệu ======================= */
   let DL = null;   // { nguoi: Map, goc: [], chaCay: Map, canhBao: [] }
 
-  function xayDung(rows) {
+  // File nhập liệu theo chi: mỗi chi một trang tính, chọn "Con của" / "Vợ/chồng của" thay cho ID.
+  // Đổi về bảng một trang (ID Cha, ID Mẹ, ID Vợ/Chồng) để dùng chung phần xử lý bên dưới.
+  const laTrangChi = (rows) => { const c = timCot(rows[0] || []); return c.id != null && c.hoTen != null && c.conCua != null; };
+  const COT_CHUNG = ['id', 'hoTen', 'tenKhac', 'gioiTinh', 'doi', 'chi', 'cha', 'me', 'voChong', 'conNuoi', 'thuTu', 'namSinh',
+    'namMat', 'ngayGio', 'noiSinh', 'noiAnTang', 'ngheNghiep', 'ghiChu', 'anh'];
+  const TEN_COT_CHUNG = ['ID', 'Họ tên', 'Tên khác', 'Giới tính', 'Đời', 'Chi', 'ID Cha', 'ID Mẹ', 'ID Vợ/Chồng', 'Con nuôi', 'Thứ tự con',
+    'Năm sinh', 'Năm mất', 'Ngày giỗ', 'Nơi sinh', 'Nơi an táng', 'Nghề nghiệp', 'Ghi chú', 'Ảnh'];
+  function gopTrang(cacTrang) {
+    const canhBao = [], ds = [], theoMa = new Map();
+    for (const { ten, rows } of cacTrang) {
+      const cot = timCot(rows[0]);
+      const laChi = /^chi\b/.test(boDau(ten).toLowerCase());
+      rows.slice(1).forEach((r, i) => {
+        const lay = (k) => (cot[k] == null ? '' : String(r[cot[k]] || '').trim());
+        if (!lay('hoTen')) return;                       // dòng trống in sẵn mã, hoặc dòng tiêu đề của đời
+        const p = { noi: `trang ${ten}, dòng ${i + 2}`, conCua: lay('conCua'), vcCua: lay('voChong'), conBa: lay('conBa'), vo: [] };
+        for (const k of COT_CHUNG) p[k] = lay(k);
+        p.cha = p.me = p.voChong = '';
+        if (laChi) p.chi = p.chi || ten;
+        if (!p.id) { canhBao.push(`"${p.hoTen}" (${p.noi}) chưa có Mã nên bị bỏ qua.`); return; }
+        if (theoMa.has(p.id)) { canhBao.push(`Mã ${p.id} bị trùng: "${theoMa.get(p.id).hoTen}" và "${p.hoTen}" (${p.noi}); chỉ giữ người đầu.`); return; }
+        theoMa.set(p.id, p); ds.push(p);
+      });
+    }
+    // "G301 · Vạc" → người có mã G301; gõ tay mã hoặc đúng tên (không trùng ai) cũng được
+    const tim = (p, v, nhan) => {
+      const q = theoMa.get(v.split('·')[0].trim());
+      if (q) return q;
+      const cung = ds.filter((x) => timKhong(x.hoTen) === timKhong(v));
+      if (cung.length === 1) return cung[0];
+      canhBao.push(`${p.hoTen} (${p.noi}): ${cung.length ? `có ${cung.length} người tên` : 'không tìm thấy'} "${v}" ở cột ${nhan}.`);
+      return null;
+    };
+    for (const p of ds) {
+      if (!p.vcCua) continue;
+      const vc = p.vcCua.split(/[;,]/).map((s) => s.trim()).filter(Boolean).map((v) => tim(p, v, 'Vợ/chồng của')).filter((q) => q && q !== p);
+      p.voChong = vc.map((q) => q.id).join(';');
+      vc.forEach((q) => q.vo.push(p));
+      if (!p.gioiTinh && vc[0]) p.gioiTinh = gioi(vc[0].gioiTinh) === 'nu' ? 'Nam' : 'Nữ';
+    }
+    for (const p of ds) {
+      if (!p.conCua) {
+        if (!p.vcCua && +p.doi > 1) canhBao.push(`${p.hoTen} (${p.noi}): chưa chọn cha hoặc vợ/chồng.`);
+        continue;
+      }
+      if (p.vcCua) canhBao.push(`${p.hoTen} (${p.noi}): đã chọn cả "Con của" và "Vợ/chồng của"; chỉ nên chọn một.`);
+      const ch = tim(p, p.conCua, 'Con của');
+      if (!ch || ch === p) continue;
+      if (+p.doi && +ch.doi && +p.doi !== +ch.doi + 1) canhBao.push(`${p.hoTen} (${p.noi}): đời ${p.doi} nhưng cha/mẹ ${ch.hoTen} ở đời ${ch.doi}.`);
+      const [toi, kia] = gioi(ch.gioiTinh) === 'nu' ? ['me', 'cha'] : ['cha', 'me'];
+      p[toi] = ch.id;
+      const q = p.conBa ? tim(p, p.conBa, 'Con của bà') : (ch.vo.length === 1 ? ch.vo[0] : null);
+      if (q) p[kia] = q.id;
+    }
+    return { rows: [TEN_COT_CHUNG, ...ds.map((p) => COT_CHUNG.map((k) => p[k]))], canhBao };
+  }
+
+  // duLieu: mảng dòng (file một trang) hoặc { trang: [{ ten, rows }], thieu: [] } (file nhập liệu theo chi)
+  function xayDung(duLieu) {
+    let rows = duLieu, luuY = [];
+    if (duLieu.trang) {
+      const g = gopTrang(duLieu.trang);
+      rows = g.rows;
+      luuY = [...(duLieu.thieu || []).map((t) => `Không tìm thấy trang tính "${t}" (đã đổi tên hoặc xoá?).`), ...g.canhBao];
+      if (rows.length < 2) throw new Error('File chưa có người nào được nhập tên.');
+    }
     if (!rows.length) throw new Error('Bảng tính trống.');
     const cot = timCot(rows[0]);
     if (cot.id == null || cot.hoTen == null) {
       throw new Error('Không tìm thấy cột "ID" và/hoặc cột "Họ tên" ở dòng đầu tiên của bảng tính.');
     }
     const lay = (r, ten) => (cot[ten] == null ? '' : String(r[cot[ten]] || '').trim());
-    const nguoi = new Map(), canhBao = [];
+    const nguoi = new Map(), canhBao = luuY;
 
     rows.slice(1).forEach((r, stt) => {
       const id = lay(r, 'id');
@@ -955,11 +1022,22 @@
     return {
       ten: 'Google Sheets', khoa: url,
       tai: async () => {
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`Google Sheets trả về lỗi ${res.status}.`);
-        const csv = await res.text();
-        if (/^\s*</.test(csv)) throw new Error('Bảng tính chưa được chia sẻ công khai (Google trả về trang đăng nhập).');
-        return docCSV(csv);
+        const doc = async (u) => {
+          const res = await fetch(u, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`Google Sheets trả về lỗi ${res.status}.`);
+          const csv = await res.text();
+          if (/^\s*</.test(csv)) throw new Error('Bảng tính chưa được chia sẻ công khai (Google trả về trang đăng nhập).');
+          return docCSV(csv);
+        };
+        const cacTen = CFG.cacTrangTinh || [];
+        const goc = url.match(/^(https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+\/gviz\/tq\?tqx=out:csv&headers=1)/);
+        if (goc && cacTen.length && !CFG.sheetName) {
+          // Google trả về trang đầu tiên khi không có trang mang tên đó, nên phải kiểm tra tiêu đề cột
+          const kq = await Promise.all(cacTen.map(async (ten) => ({ ten, rows: await doc(`${goc[1]}&sheet=${encodeURIComponent(ten)}`) })));
+          const trang = kq.filter((t) => laTrangChi(t.rows));
+          if (trang.length) return { trang, thieu: kq.filter((t) => !trang.includes(t)).map((t) => t.ten) };
+        }
+        return doc(url);
       },
     };
   }
@@ -987,6 +1065,8 @@
     if (ten) {
       if (!wb.Sheets[ten]) throw new Error(`File Excel không có trang tính "${ten}". Các trang tính hiện có: ${wb.SheetNames.join(', ')}.`);
     } else {
+      const trang = wb.SheetNames.map((t) => ({ ten: t, rows: bang(t) })).filter((t) => laTrangChi(t.rows));
+      if (trang.length) return { trang, thieu: [] };
       // Tự tìm trang tính có cột ID và Họ tên
       ten = wb.SheetNames.find((t) => {
         const r = bang(t)[0] || []; const c = timCot(r); return c.id != null && c.hoTen != null;

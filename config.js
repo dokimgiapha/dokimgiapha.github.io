@@ -30,6 +30,10 @@ window.GIAPHA_CONFIG = {
   //     https://docs.google.com/spreadsheets/d/1AbC.../edit#gid=0
   sheetUrl: "https://docs.google.com/spreadsheets/d/1U4r3v_2cYh65euSlkMAjm8AkjNqT8iGFeuZFqjV7-q4/edit?usp=sharing",
 
+  // Các trang tính của file nhập liệu theo chi (đúng tên trong Google Sheets).
+  // Thêm chi mới thì thêm tên trang vào đây.
+  cacTrangTinh: ["Tổ", "Chi Giáp", "Chi Ất", "Chi Bính", "Chi Đinh"],
+
   // ---------- ẢNH CHÂN DUNG ----------
   // Link thư mục ảnh trên Google Drive (chia sẻ "Bất kỳ ai có đường liên kết").
   // Đặt tên mỗi ảnh là MÃ SỐ (cột ID) của người đó, ví dụ 20.jpg — trang tự ghép ảnh.
