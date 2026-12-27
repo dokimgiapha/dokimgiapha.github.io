@@ -18,6 +18,8 @@ Dữ liệu nhập ở Google Sheets, file có các trang tính **Hướng dẫn
 | Xoá | Xoá nội dung từ *Họ tên* trở đi, giữ lại mã. |
 | Sót người | Ghi vào dòng trống cuối khối (thứ tự dòng không quan trọng). Đừng cắt/dán đẩy người đã nhập xuống dòng khác, vì họ sẽ bị đổi sang mã khác. |
 | Hết dòng trống | Khi còn 1 dòng trống: chọn **cả dòng** đó (bấm số dòng ở lề trái), chèn 1 dòng bên dưới, dán cả dòng vào, sửa mã thành số kế tiếp chưa dùng. |
+| Trưởng họ | Trang tự tính theo dòng con trai đẻ lớn nhất, bắt đầu từ chi Giáp; ai không có con trai được ghi thì sang người em kế. Muốn chỉ định người khác ở đời nào thì ghi `Trưởng họ` ở đầu cột *Ghi chú* của người đó; các đời sau tính tiếp từ người ấy. |
+| Trưởng họ hiện nay | Trang tính theo *Ngày giỗ* (hoặc *Năm mất*): là người kế ngay sau cụ trưởng họ gần nhất đã mất. Chỉ cần ghi cho cụ gần nhất, các đời trên coi như đã mất. Chưa cụ nào trong dòng trưởng có ngày giỗ thì trang chưa hiện. |
 | Người đã mất, không rõ năm | Ghi `không rõ` ở *Năm mất* để trang không tính là đang sống. |
 
 - Thứ tự dòng trong khối không quan trọng, trang tự sắp theo cha và *Con thứ*.
