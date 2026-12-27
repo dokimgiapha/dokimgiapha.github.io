@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=41">
+  <link rel="stylesheet" href="css/style.css?v=42">
 </head>
 <body>
   <header class="dau-trang">
@@ -48,6 +48,7 @@
       <option value="">Tất cả chi</option>
     </select>
     <button id="nutTaiLai" class="nut nut-tai-lai" title="Tải lại dữ liệu mới nhất">↻<span> Cập nhật</span></button>
+    <div id="chipChi" class="chip-chi" role="group" aria-label="Lọc theo chi" hidden></div>
   </nav>
 
   <main>
@@ -56,6 +57,7 @@
         <button data-che-do="danh-sach">Danh sách</button>
         <button data-che-do="so-do">Sơ đồ</button>
       </div>
+      <button id="nutChuThich" class="nut-chu-thich" type="button" aria-expanded="false">Chú thích</button>
       <div id="khungCay" class="khung-cay">
         <div id="sanKhau" class="san-khau"></div>
       </div>
@@ -85,8 +87,8 @@
     <div id="noiDungChiTiet"></div>
   </aside>
 
-  <script src="config.js?v=41"></script>
-  <script src="js/du-lieu-mau.js?v=41"></script>
-  <script src="js/app.js?v=41"></script>
+  <script src="config.js?v=42"></script>
+  <script src="js/du-lieu-mau.js?v=42"></script>
+  <script src="js/app.js?v=42"></script>
 </body>
 </html>

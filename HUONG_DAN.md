@@ -168,7 +168,7 @@ Dữ liệu mẫu được dựng sẵn trong `js/du-lieu-mau.js`; trang tự hi
   - **Danh sách** (mặc định trên điện thoại): mỗi người một dòng, thụt lề theo đời, bấm mũi tên để mở/thu nhánh.
   - **Sơ đồ** (mặc định trên máy tính): kéo để di chuyển, cuộn chuột/chụm 2 ngón để phóng to, nút −/+ dưới mỗi người để thu gọn/mở nhánh.
 - Ô **lọc theo chi**: chỉ xem cây, danh sách theo đời và ngày giỗ của một chi.
-- Trên điện thoại: thanh chuyển trang ở dưới đáy, bảng chi tiết mở toàn màn hình và đóng bằng nút Back; mặc định mở sẵn 3 đời đầu.
+- Trên điện thoại: thanh chuyển trang ở dưới đáy, bảng chi tiết mở toàn màn hình và đóng bằng nút Back; mặc định mở sẵn 3 đời đầu. Bấm số ở **Mở đến đời** để mở nhanh tới đời muốn xem, bấm tên chi ở dưới ô tìm để chỉ xem chi đó, bấm **Chú thích** để hiện hoặc ẩn bảng ý nghĩa màu và biểu tượng. Trang **Theo đời** có dãy số để nhảy thẳng tới một đời.
 - Có thể **thêm vào màn hình chính** (Chrome: menu ⋮ → *Thêm vào màn hình chính*; iPhone Safari: nút Chia sẻ → *Thêm vào MH chính*) để mở như một ứng dụng.
 - Phân biệt nam/nữ bằng hình người; con trai là cành, con gái là lá, vợ đứng cạnh chồng.
 - Bảng chi tiết có mục **Các đời trước**: toàn bộ tổ tiên từ thuỷ tổ (tổ mẫu) xuống tới người đang xem; dâu/rể thì hiện các đời trước bên chồng/vợ.

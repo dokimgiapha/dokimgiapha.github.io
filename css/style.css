@@ -716,7 +716,7 @@ table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; borde
   background: rgba(255, 255, 255, .92);
   padding: 7px 12px; border-radius: 8px;
   box-shadow: var(--bong);
-  margin: 0; max-width: calc(100% - 260px);
+  margin: 0; max-width: calc(100% - 355px);
 }
 #view-cay.danh-sach > .chu-thich { display: none; }
 @media (max-width: 700px) {
@@ -894,4 +894,78 @@ table.bang-gio { width: 100%; border-collapse: collapse; background: #fff; borde
   #truongNay { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   #truongNay::-webkit-scrollbar { display: none; }
   #truongNay button { flex: none; white-space: nowrap; }
+}
+
+/* ===================== Điện thoại: gọn, dễ bấm ===================== */
+.chip-chi, .mo-den, .nhay-doi { display: none; }
+.nut-chu-thich {
+  position: absolute; top: 10px; left: 200px; z-index: 5;
+  padding: 7px 13px; border: 1px solid var(--vien); border-radius: 18px;
+  background: #fff; color: var(--chu-phu); font: inherit; font-size: .82rem; box-shadow: var(--bong);
+  transition: opacity .2s, translate .2s;
+}
+.che-do.an ~ .nut-chu-thich { opacity: 0; translate: 0 -12px; pointer-events: none; }
+#view-cay:not(.hien-chu-thich) .chu-thich { display: none; }
+@media (max-width: 700px) {
+  /* Cuộn xuống: đầu trang chỉ còn tên họ */
+  body.gon .tieu-de p, body.gon #truongNay, body.gon .thong-ke { display: none; }
+  body.gon .dau-trang { padding-bottom: 6px; }
+  body.gon .tieu-de h1 { font-size: 1rem; }
+
+  /* Lọc chi bằng dãy nút */
+  .thanh-cong-cu { flex-wrap: wrap; padding: 8px 10px 7px; }
+  .thanh-cong-cu .chon-chi { display: none; }
+  .tim-kiem { flex: 1; }
+  .chip-chi:not([hidden]) { display: flex; gap: 6px; flex: 0 0 100%; overflow-x: auto; scrollbar-width: none; }
+  .chip-chi::-webkit-scrollbar, .mo-den::-webkit-scrollbar, .nhay-doi::-webkit-scrollbar { display: none; }
+  .chip-chi button, .mo-den button, .nhay-doi button {
+    flex: 1 0 auto; min-height: 36px; min-width: 38px; padding: 4px 10px;
+    border: 1px solid var(--vien); border-radius: 18px;
+    background: #fff; color: var(--chu); font: inherit; font-size: .88rem; font-weight: 500;
+  }
+  .chip-chi button.dang-chon, .mo-den button.dang-chon, .nhay-doi button.dang-chon {
+    background: var(--do); border-color: var(--do); color: #fff; font-weight: 700;
+  }
+
+  /* Chú thích: chỉ hiện khi bấm */
+  .nut-chu-thich {
+    top: 9px; left: auto; right: 10px; padding: 8px 11px; font-size: .78rem;
+  }
+  .nut-chu-thich[aria-expanded="true"] { background: var(--vang-nhat); color: var(--do-dam); }
+  .che-do { left: 10px; transform: none; }
+  .che-do button { padding: 6px 15px; }
+
+  /* Mở nhanh đến đời */
+  .mo-den, .nhay-doi { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+  .mo-den { margin: 0 0 8px; }
+  .mo-den span, .nhay-doi span { flex: none; font-size: .82rem; color: var(--chu-phu); margin-right: 3px; }
+  .mo-den button, .nhay-doi button { min-width: 32px; padding: 4px 6px; }
+
+  /* Cây dạng danh sách: chữ rõ, vợ/chồng gọn trong một dòng thấp */
+  .hang-chu b { font-size: 1rem; }
+  .hang.la-hang .hang-chu b { font-size: .96rem; }
+  .hang-chu small { font-size: .8rem; }
+  .so-doi { color: var(--do); font-weight: 600; }
+  .cap-dong.co-vc { padding: 2px; }
+  .vc-dong { margin: 2px 0 0 32px; min-height: 36px; padding: 2px 8px 2px 6px; }
+  .vc-dong .noi { display: none; }
+  .vc-dong .anh { width: 24px; height: 24px; }
+  .vc-dong .hang-chu small:not(:empty) { font-size: .76rem; }
+  .vc-dong b { font-size: .92rem; }
+  .mo-dong { width: 34px; height: 42px; }
+
+  /* Theo đời: thanh nhảy nhanh dính ở đầu */
+  .nhay-doi {
+    position: sticky; top: 0; z-index: 3; padding: 7px 10px;
+    background: var(--giay); border-bottom: 1px solid var(--vien);
+  }
+  .danh-sach h2 { top: 50px; font-size: 1.1rem; }
+  #view-gio .danh-sach h2 { top: 0; }
+  .dn-chinh b { font-size: 1rem; }
+  .dong-nguoi small, .dn-vc { font-size: .84rem; }
+  .bang-gio .chi-dd { font-size: .82rem; }
+  .bang-gio .ngay { white-space: nowrap; }
+
+  .tab-nut { font-size: .78rem; }
+  .chip { min-height: 40px; }
 }
